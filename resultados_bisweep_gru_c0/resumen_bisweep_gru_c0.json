@@ -1,0 +1,159 @@
+{
+  "best_run_name": "rafagru_z_fa_c0boost_1_5",
+  "best_result": {
+    "run_name": "rafagru_z_fa_c0boost_1_5",
+    "c0_boost": 1.5,
+    "val_accuracy": 0.44974874371859297,
+    "val_c0_precision": 0.8488372093023255,
+    "val_c0_recall": 0.9125,
+    "val_c0_f1": 0.8795180722891566,
+    "test_accuracy": 0.4175,
+    "test_c0_precision": 0.7415730337078652,
+    "test_c0_recall": 0.825,
+    "test_c0_f1": 0.7810650887573964,
+    "epochs_trained": 97
+  },
+  "all_results": [
+    {
+      "run_name": "rafagru_z_fa_c0boost_1_5",
+      "c0_boost": 1.5,
+      "val_accuracy": 0.44974874371859297,
+      "val_c0_precision": 0.8488372093023255,
+      "val_c0_recall": 0.9125,
+      "val_c0_f1": 0.8795180722891566,
+      "test_accuracy": 0.4175,
+      "test_c0_precision": 0.7415730337078652,
+      "test_c0_recall": 0.825,
+      "test_c0_f1": 0.7810650887573964,
+      "epochs_trained": 97
+    },
+    {
+      "run_name": "rafagru_z_fa_c0boost_1_0",
+      "c0_boost": 1.0,
+      "val_accuracy": 0.4396984924623116,
+      "val_c0_precision": 0.8933333333333333,
+      "val_c0_recall": 0.8375,
+      "val_c0_f1": 0.864516129032258,
+      "test_accuracy": 0.4875,
+      "test_c0_precision": 0.7951807228915663,
+      "test_c0_recall": 0.825,
+      "test_c0_f1": 0.8098159509202454,
+      "epochs_trained": 150
+    },
+    {
+      "run_name": "rafagru_z_fa_c0boost_2_0",
+      "c0_boost": 2.0,
+      "val_accuracy": 0.44221105527638194,
+      "val_c0_precision": 0.7282608695652174,
+      "val_c0_recall": 0.8375,
+      "val_c0_f1": 0.7790697674418605,
+      "test_accuracy": 0.46,
+      "test_c0_precision": 0.788235294117647,
+      "test_c0_recall": 0.8375,
+      "test_c0_f1": 0.8121212121212121,
+      "epochs_trained": 130
+    },
+    {
+      "run_name": "rafagru_z_fa_c0boost_3_0",
+      "c0_boost": 3.0,
+      "val_accuracy": 0.44472361809045224,
+      "val_c0_precision": 0.6666666666666666,
+      "val_c0_recall": 0.875,
+      "val_c0_f1": 0.7567567567567568,
+      "test_accuracy": 0.42,
+      "test_c0_precision": 0.5149253731343284,
+      "test_c0_recall": 0.8625,
+      "test_c0_f1": 0.6448598130841121,
+      "epochs_trained": 129
+    },
+    {
+      "run_name": "rafagru_z_fa_c0boost_4_0",
+      "c0_boost": 4.0,
+      "val_accuracy": 0.26884422110552764,
+      "val_c0_precision": 0.26071428571428573,
+      "val_c0_recall": 0.9125,
+      "val_c0_f1": 0.40555555555555556,
+      "test_accuracy": 0.2725,
+      "test_c0_precision": 0.2565789473684211,
+      "test_c0_recall": 0.975,
+      "test_c0_f1": 0.40625,
+      "epochs_trained": 21
+    },
+    {
+      "run_name": "rafagru_z_fa_c0boost_5_0",
+      "c0_boost": 5.0,
+      "val_accuracy": 0.17839195979899497,
+      "val_c0_precision": 0.25882352941176473,
+      "val_c0_recall": 0.275,
+      "val_c0_f1": 0.26666666666666666,
+      "test_accuracy": 0.2125,
+      "test_c0_precision": 0.37362637362637363,
+      "test_c0_recall": 0.425,
+      "test_c0_f1": 0.39766081871345027,
+      "epochs_trained": 21
+    }
+  ],
+  "split_lomos": {
+    "train": [
+      "L1",
+      "L10",
+      "L11",
+      "L12",
+      "L13",
+      "L14",
+      "L18",
+      "L2",
+      "L21",
+      "L23",
+      "L24",
+      "L27",
+      "L29",
+      "L30",
+      "L31",
+      "L34",
+      "L36",
+      "L37",
+      "L38",
+      "L39",
+      "L4",
+      "L40",
+      "L6",
+      "L7"
+    ],
+    "val": [
+      "L15",
+      "L17",
+      "L20",
+      "L25",
+      "L32",
+      "L33",
+      "L5",
+      "L9"
+    ],
+    "test": [
+      "L16",
+      "L19",
+      "L22",
+      "L26",
+      "L28",
+      "L3",
+      "L35",
+      "L8"
+    ]
+  },
+  "feature_names": [
+    "modulo",
+    "fase"
+  ],
+  "treatments_used": [
+    "C0",
+    "C1",
+    "C2",
+    "C3",
+    "C4"
+  ],
+  "epochs": 150,
+  "patience": 20,
+  "forward_dim": 8,
+  "backward_dim": 8
+}

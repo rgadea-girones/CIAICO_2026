@@ -1,0 +1,46 @@
+# ==========================================
+# 1. ARCHIVOS DE CONFIGURACIÓN LOCAL Y ENTORNOS
+# ==========================================
+# Ignorar credenciales, tokens y variables de entorno (¡CRÍTICO!)
+.env
+.env.local
+*.pem
+*.key
+
+# ==========================================
+# 2. DEPENDENCIAS Y PAQUETES (No se suben, se reinstalan)
+# ==========================================
+node_modules/
+vendor/
+.venv/
+env/
+__pycache__/
+*.pyc
+
+# ==========================================
+# 3. ARCHIVOS GENERADOS POR EL IDE / EDITOR
+# ==========================================
+# Configuraciones locales de VS Code, IntelliJ, etc.
+.vscode/
+.idea/
+*.suo
+*.nttypes
+cmake-build-*/
+
+# ==========================================
+# 4. COMPILACIÓN, LOGS Y TEMPORALES
+# ==========================================
+dist/
+build/
+out/
+*.log
+*.tmp
+
+# ==========================================
+# 5. CASOS EXCEPCIONALES (Excepciones)
+# ==========================================
+# Imaginemos que ignoras la carpeta de logs por completo...
+logs/
+DATOS/
+# ...pero quieres conservar obligatoriamente un archivo de configuración ahí dentro:
+!logs/config_base.log

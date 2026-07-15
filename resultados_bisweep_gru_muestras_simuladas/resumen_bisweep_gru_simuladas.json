@@ -1,0 +1,23 @@
+{
+  "problem_type": "multiclass_medida",
+  "classes": [
+    "0",
+    "1",
+    "2",
+    "3",
+    "4"
+  ],
+  "run_name": "bisweep_gru_generation",
+  "feature_names": [
+    "modulo",
+    "fase",
+    "fase_a",
+    "fase_b"
+  ],
+  "epochs": 150,
+  "patience": 20,
+  "forward_dim": 8,
+  "backward_dim": 8,
+  "val_accuracy": 1.0,
+  "test_accuracy": 1.0
+}

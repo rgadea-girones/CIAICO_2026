@@ -1,0 +1,30 @@
+name: yakepyside6_def
+channels:
+  - conda-forge
+  - defaults
+
+dependencies:
+  - python=3.11
+  - pip
+  - numpy
+  - pandas
+  - scipy
+  - scikit-learn
+  - matplotlib
+  - jupyterlab
+  - pyarrow
+  - fastparquet
+  - pyside6
+  - pyside6-addons
+  - pyside6-essentials
+
+  - pip:
+      - tensorflow==2.15.0
+      - keras
+      - h5py
+      - xarray
+      - rich
+      - pyinstaller
+      - pyvisa
+      - pyvisa-py
+      - tables
