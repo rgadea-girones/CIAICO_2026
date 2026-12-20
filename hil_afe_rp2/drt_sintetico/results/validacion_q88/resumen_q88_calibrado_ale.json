@@ -1,0 +1,208 @@
+{
+  "tag": "calibrado_ale",
+  "checkpoint": "C:\\Users\\rgadea\\Documents\\Proyecto_CIAICO\\hil_afe_rp2\\drt_sintetico\\results\\train_calibrado_ale\\bisweep_gru_best.pt",
+  "dataset": "C:\\Users\\rgadea\\Documents\\Proyecto_CIAICO\\hil_afe_rp2\\drt_sintetico\\results\\calibrado_ale\\dataset_drt_c0_c1_c2_3000m_100f.npz",
+  "float32_ref": {
+    "accuracy": 0.8667,
+    "macro_f1": 0.868,
+    "confusion_matrix": [
+      [
+        163,
+        32,
+        5
+      ],
+      [
+        1,
+        195,
+        4
+      ],
+      [
+        6,
+        32,
+        162
+      ]
+    ],
+    "per_class": {
+      "C0": {
+        "precision": 0.9588,
+        "recall": 0.815,
+        "f1": 0.8811,
+        "support": 200
+      },
+      "C1": {
+        "precision": 0.7529,
+        "recall": 0.975,
+        "f1": 0.8497,
+        "support": 200
+      },
+      "C2": {
+        "precision": 0.9474,
+        "recall": 0.81,
+        "f1": 0.8733,
+        "support": 200
+      }
+    }
+  },
+  "fixed_point_sweep": [
+    {
+      "config": "Q8.8_LUT256",
+      "format": "Q8.8",
+      "lut_entries": 256,
+      "accuracy_pct": 86.67,
+      "delta_acc_vs_f32_pct": 0.0,
+      "macro_f1_pct": 86.78,
+      "agreement_vs_f32_pct": 99.67,
+      "logit_mae": 0.0588,
+      "logit_max_err": 0.435,
+      "max_abs_internal": 9.391,
+      "format_limit": 128.0,
+      "overflows": 0,
+      "confusion_matrix": [
+        [
+          164,
+          31,
+          5
+        ],
+        [
+          1,
+          195,
+          4
+        ],
+        [
+          7,
+          32,
+          161
+        ]
+      ]
+    },
+    {
+      "config": "Q8.8_LUT512",
+      "format": "Q8.8",
+      "lut_entries": 512,
+      "accuracy_pct": 86.83,
+      "delta_acc_vs_f32_pct": 0.16,
+      "macro_f1_pct": 86.96,
+      "agreement_vs_f32_pct": 99.83,
+      "logit_mae": 0.0459,
+      "logit_max_err": 0.4031,
+      "max_abs_internal": 9.391,
+      "format_limit": 128.0,
+      "overflows": 0,
+      "confusion_matrix": [
+        [
+          164,
+          31,
+          5
+        ],
+        [
+          1,
+          195,
+          4
+        ],
+        [
+          6,
+          32,
+          162
+        ]
+      ]
+    },
+    {
+      "config": "Q8.8_LUT1024",
+      "format": "Q8.8",
+      "lut_entries": 1024,
+      "accuracy_pct": 86.83,
+      "delta_acc_vs_f32_pct": 0.16,
+      "macro_f1_pct": 86.96,
+      "agreement_vs_f32_pct": 99.83,
+      "logit_mae": 0.0413,
+      "logit_max_err": 0.3563,
+      "max_abs_internal": 9.387,
+      "format_limit": 128.0,
+      "overflows": 0,
+      "confusion_matrix": [
+        [
+          164,
+          31,
+          5
+        ],
+        [
+          1,
+          195,
+          4
+        ],
+        [
+          6,
+          32,
+          162
+        ]
+      ]
+    },
+    {
+      "config": "Q6.10_LUT512",
+      "format": "Q6.10",
+      "lut_entries": 512,
+      "accuracy_pct": 86.67,
+      "delta_acc_vs_f32_pct": 0.0,
+      "macro_f1_pct": 86.8,
+      "agreement_vs_f32_pct": 100.0,
+      "logit_mae": 0.0219,
+      "logit_max_err": 0.1566,
+      "max_abs_internal": 9.387,
+      "format_limit": 32.0,
+      "overflows": 0,
+      "confusion_matrix": [
+        [
+          163,
+          32,
+          5
+        ],
+        [
+          1,
+          195,
+          4
+        ],
+        [
+          6,
+          32,
+          162
+        ]
+      ]
+    },
+    {
+      "config": "Q4.12_LUT512",
+      "format": "Q4.12",
+      "lut_entries": 512,
+      "accuracy_pct": 86.5,
+      "delta_acc_vs_f32_pct": -0.17,
+      "macro_f1_pct": 86.64,
+      "agreement_vs_f32_pct": 99.83,
+      "logit_mae": 0.0204,
+      "logit_max_err": 0.1499,
+      "max_abs_internal": 8.0,
+      "format_limit": 8.0,
+      "overflows": 2362,
+      "confusion_matrix": [
+        [
+          163,
+          32,
+          5
+        ],
+        [
+          1,
+          194,
+          5
+        ],
+        [
+          6,
+          32,
+          162
+        ]
+      ]
+    }
+  ],
+  "exported_headers": {
+    "c_hls": "C:\\Users\\rgadea\\Documents\\Proyecto_CIAICO\\hil_afe_rp2\\drt_sintetico\\results\\validacion_q88\\bisweep_gru_Q88_calibrado_ale.h",
+    "svh_rtl": "C:\\Users\\rgadea\\Documents\\Proyecto_CIAICO\\hil_afe_rp2\\drt_sintetico\\results\\validacion_q88\\bisweep_gru_Q88_calibrado_ale.svh"
+  },
+  "figure": "C:\\Users\\rgadea\\Documents\\Proyecto_CIAICO\\hil_afe_rp2\\drt_sintetico\\results\\validacion_q88\\fig_validacion_q88_calibrado_ale.png"
+}

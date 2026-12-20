@@ -1,0 +1,81 @@
+{
+  "dataset": "dataset_drt_c0_c1_c2_3000m_100f.npz",
+  "cal_mode": "afe_only",
+  "r_contact_nom_ohm": 7000.0,
+  "device": "cpu",
+  "n_params": 995,
+  "feature_mode": "mag_phase_re_im",
+  "feature_names": [
+    "log10(|Z|)",
+    "Fase (deg)",
+    "cos(phi)",
+    "sin(phi)"
+  ],
+  "class_names": [
+    "C0",
+    "C1",
+    "C2"
+  ],
+  "epochs_run": 107,
+  "train_time_s": 93.03,
+  "test_metrics": {
+    "accuracy": 0.9967,
+    "macro_f1": 0.9967,
+    "confusion_matrix": [
+      [
+        200,
+        0,
+        0
+      ],
+      [
+        0,
+        200,
+        0
+      ],
+      [
+        0,
+        2,
+        198
+      ]
+    ],
+    "per_class": {
+      "C0": {
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0,
+        "support": 200
+      },
+      "C1": {
+        "precision": 0.9901,
+        "recall": 1.0,
+        "f1": 0.995,
+        "support": 200
+      },
+      "C2": {
+        "precision": 1.0,
+        "recall": 0.99,
+        "f1": 0.995,
+        "support": 200
+      }
+    }
+  },
+  "contact_shortcut_audit": {
+    "R_sp_q25_ohm": 2408.7,
+    "R_sp_q75_ohm": 17379.5,
+    "acc_low_contact": 0.9933,
+    "acc_high_contact": 1.0,
+    "delta_acc_high_minus_low": 0.0067
+  },
+  "spectral_explainability": {
+    "method": "Integrated Gradients (PyTorch)",
+    "importance_sub_100kHz_pct": 36.2,
+    "importance_above_100kHz_pct": 63.8,
+    "top5_freqs_kHz": [
+      705.48,
+      756.46,
+      657.93,
+      811.13,
+      613.59
+    ]
+  }
+}

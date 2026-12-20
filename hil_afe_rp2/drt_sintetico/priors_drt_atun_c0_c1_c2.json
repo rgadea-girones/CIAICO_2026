@@ -1,0 +1,126 @@
+{
+  "metadata": {
+    "schema_version": "1.1",
+    "task_name": "c0_c1_c2",
+    "status": "provisional_literature_prior_v0",
+    "description": "Priors biofisicos provisionales DRT para tejido muscular de atun congelado sometido a 0, 1 y 2 descongelaciones (C0, C1, C2). Desacoplados del motor generador para recalibracion directa con DATA_ML.h5 (<100 kHz) o futuros barridos experimentales 4P.",
+    "references": [
+      "Lagos-Soto et al. (2026), Food Bioprocess Technol., DOI 10.1007/s11947-026-04526-4 (estructura bimodal beta1 proteinas + beta2 microestructura hielo en Thunnus albacares)",
+      "Fuoss & Kirkwood / Cole-Cole exact analytical DRT (depresion de arco alpha -> ensanchamiento natural de gamma(ln tau))",
+      "Damez et al. (2007) Meat Sci., Zhao et al. (2017) J. Food Qual., Dell'Osa et al. (2021) J. Electr. Bioimp.",
+      "Protocolo Experimental DRT Atun C0/C1/C2 Proyecto CIAICO (drt_atun_protocolo/)"
+    ],
+    "warning": "Valores provisionales de ingenieria (v0) para validar inversion DRT, compresion HIL a 16 polos y pipeline GPU. Sustituir mediante recalibrar_priors_drt_reales.py antes de extraer conclusiones biologicas definitivas."
+  },
+  "drt_grid": {
+    "f_tau_min_hz": 50.0,
+    "f_tau_max_hz": 2000000.0,
+    "n_tau_nodes": 96
+  },
+  "hil_16poles": {
+    "n_poles": 16,
+    "f_pole_min_hz": 120.0,
+    "f_pole_max_hz": 1200000.0,
+    "fs_hz": 125000000.0,
+    "coeff_bits": 18,
+    "acc_bits": 40,
+    "adc_dac_bits": 14
+  },
+  "afe_ver06": {
+    "r_in_tia_ohm": 50.0,
+    "r_sw_on_ohm": 7.5,
+    "c_u8_off_f": 1.3e-11,
+    "c_in_ina_f": 3.0e-12,
+    "c_tz_total_f": 9.35e-11,
+    "r_rc_ohm": 49.9,
+    "c_rc_f": 1.5e-10,
+    "f_p_ad844_hz": 60000000.0,
+    "f_p_ina_gd_hz": 11000000.0,
+    "equiv_rel_noise_std": 0.0015,
+    "autoshunt_thresholds_ohm": [
+      {"z_gt": 8000.0, "r_shunt": 2000.0},
+      {"z_gt": 3000.0, "r_shunt": 1000.0},
+      {"z_gt": 1200.0, "r_shunt": 500.0},
+      {"z_gt": 0.0,    "r_shunt": 100.0}
+    ]
+  },
+  "contacts_4p": {
+    "r_force_log10_min": 2.7,
+    "r_force_log10_max": 4.3,
+    "r_sense_log10_min": 3.0,
+    "r_sense_log10_max": 4.7,
+    "asymmetry_min": 0.85,
+    "asymmetry_max": 1.15
+  },
+  "classes": {
+    "C0": {
+      "class_id": 0,
+      "label": "C0 (0 descongelaciones - membranas intactas)",
+      "R_inf_ohm": { "mean": 1350.0, "std": 95.0, "min": 1050.0, "max": 1700.0 },
+      "beta1_cole": {
+        "description": "Relajacion principal beta1 (integridad membrana celular + proteinas miofibrilares) via Fuoss-Kirkwood exacta",
+        "dR_ohm":    { "mean": 7600.0, "std": 650.0, "min": 5600.0, "max": 9800.0 },
+        "f_c_hz":    { "mean": 24000.0, "std": 3200.0, "min": 14000.0, "max": 36000.0 },
+        "alpha":     { "mean": 0.82, "std": 0.035, "min": 0.72, "max": 0.92 }
+      },
+      "beta2_gauss": {
+        "description": "Proceso secundario beta2 (polarizacion interfacial cristales hielo/matriz, Lagos-Soto et al. 2026)",
+        "dR_ohm":    { "mean": 950.0, "std": 180.0, "min": 400.0, "max": 1500.0 },
+        "f_c_hz":    { "mean": 145000.0, "std": 22000.0, "min": 80000.0, "max": 240000.0 },
+        "sigma_ln":  { "mean": 0.45, "std": 0.06, "min": 0.28, "max": 0.70 }
+      },
+      "alpha_lf_gauss": {
+        "description": "Cola/pico alfa de baja frecuencia (difusion ionica extracelular e interfaz < 1 kHz)",
+        "dR_ohm":    { "mean": 1550.0, "std": 260.0, "min": 800.0, "max": 2400.0 },
+        "f_c_hz":    { "mean": 260.0, "std": 45.0, "min": 140.0, "max": 450.0 },
+        "sigma_ln":  { "mean": 0.55, "std": 0.07, "min": 0.35, "max": 0.85 }
+      }
+    },
+    "C1": {
+      "class_id": 1,
+      "label": "C1 (1 descongelacion - rotura parcial y recristalizacion)",
+      "R_inf_ohm": { "mean": 1280.0, "std": 95.0, "min": 980.0, "max": 1620.0 },
+      "beta1_cole": {
+        "description": "Caida ~38% de barrera de membrana, desplazamiento a mayor frecuencia y menor alpha (mayor heterogeneidad)",
+        "dR_ohm":    { "mean": 4650.0, "std": 550.0, "min": 3100.0, "max": 6400.0 },
+        "f_c_hz":    { "mean": 39000.0, "std": 5200.0, "min": 24000.0, "max": 58000.0 },
+        "alpha":     { "mean": 0.69, "std": 0.045, "min": 0.56, "max": 0.82 }
+      },
+      "beta2_gauss": {
+        "description": "Crecimiento relativo de interfaz hielo-matriz por recristalizacion",
+        "dR_ohm":    { "mean": 1250.0, "std": 220.0, "min": 600.0, "max": 2000.0 },
+        "f_c_hz":    { "mean": 185000.0, "std": 28000.0, "min": 100000.0, "max": 300000.0 },
+        "sigma_ln":  { "mean": 0.56, "std": 0.07, "min": 0.35, "max": 0.82 }
+      },
+      "alpha_lf_gauss": {
+        "description": "Dispersion alfa/interfaz en baja frecuencia",
+        "dR_ohm":    { "mean": 1420.0, "std": 250.0, "min": 700.0, "max": 2200.0 },
+        "f_c_hz":    { "mean": 250.0, "std": 45.0, "min": 130.0, "max": 440.0 },
+        "sigma_ln":  { "mean": 0.58, "std": 0.07, "min": 0.35, "max": 0.88 }
+      }
+    },
+    "C2": {
+      "class_id": 2,
+      "label": "C2 (2 descongelaciones - colapso severo de membranas)",
+      "R_inf_ohm": { "mean": 1210.0, "std": 95.0, "min": 920.0, "max": 1550.0 },
+      "beta1_cole": {
+        "description": "Colapso ~66% del arco beta1, arco fuertemente deprimido (alpha ~ 0.56) y desplazado a HF",
+        "dR_ohm":    { "mean": 2550.0, "std": 420.0, "min": 1400.0, "max": 3900.0 },
+        "f_c_hz":    { "mean": 62000.0, "std": 8500.0, "min": 38000.0, "max": 95000.0 },
+        "alpha":     { "mean": 0.56, "std": 0.050, "min": 0.42, "max": 0.70 }
+      },
+      "beta2_gauss": {
+        "description": "Proceso interfacial residual altamente disperso tras 2 ciclos",
+        "dR_ohm":    { "mean": 1050.0, "std": 210.0, "min": 450.0, "max": 1750.0 },
+        "f_c_hz":    { "mean": 230000.0, "std": 36000.0, "min": 120000.0, "max": 380000.0 },
+        "sigma_ln":  { "mean": 0.68, "std": 0.08, "min": 0.42, "max": 0.95 }
+      },
+      "alpha_lf_gauss": {
+        "description": "Dispersion alfa/interfaz en baja frecuencia",
+        "dR_ohm":    { "mean": 1300.0, "std": 240.0, "min": 650.0, "max": 2100.0 },
+        "f_c_hz":    { "mean": 240.0, "std": 45.0, "min": 120.0, "max": 420.0 },
+        "sigma_ln":  { "mean": 0.62, "std": 0.08, "min": 0.38, "max": 0.92 }
+      }
+    }
+  }
+}
