@@ -1,0 +1,365 @@
+{
+  "tag": "yake_v0_4p_coral",
+  "loss_mode": "coral",
+  "coral_thresholds": [
+    -2.4023079872131348,
+    1.0819337368011475,
+    4.773226261138916,
+    8.987056732177734
+  ],
+  "checkpoint": "c:\\Users\\rgadea\\Documents\\Proyecto_CIAICO\\hil_afe_rp2\\drt_sintetico\\results\\train_yake_v0_4p_coral\\bisweep_gru_best.pt",
+  "dataset": "c:\\Users\\rgadea\\Documents\\Proyecto_CIAICO\\hil_afe_rp2\\drt_sintetico\\results\\yake_v0_4p\\dataset_drt_yake_5niveles_5000m_100f.npz",
+  "float32_ref": {
+    "accuracy": 0.957,
+    "macro_f1": 0.9571,
+    "mae_steps": 0.043,
+    "acc_within_1": 1.0,
+    "qwk": 0.9892,
+    "confusion_matrix": [
+      [
+        196,
+        4,
+        0,
+        0,
+        0
+      ],
+      [
+        4,
+        191,
+        5,
+        0,
+        0
+      ],
+      [
+        0,
+        3,
+        190,
+        7,
+        0
+      ],
+      [
+        0,
+        0,
+        3,
+        193,
+        4
+      ],
+      [
+        0,
+        0,
+        0,
+        13,
+        187
+      ]
+    ],
+    "per_class": {
+      "A": {
+        "precision": 0.98,
+        "recall": 0.98,
+        "f1": 0.98,
+        "support": 200
+      },
+      "B+": {
+        "precision": 0.9646,
+        "recall": 0.955,
+        "f1": 0.9598,
+        "support": 200
+      },
+      "B": {
+        "precision": 0.9596,
+        "recall": 0.95,
+        "f1": 0.9548,
+        "support": 200
+      },
+      "B-": {
+        "precision": 0.9061,
+        "recall": 0.965,
+        "f1": 0.9346,
+        "support": 200
+      },
+      "C": {
+        "precision": 0.9791,
+        "recall": 0.935,
+        "f1": 0.9565,
+        "support": 200
+      }
+    }
+  },
+  "fixed_point_sweep": [
+    {
+      "config": "Q8.8_LUT256",
+      "format": "Q8.8",
+      "lut_entries": 256,
+      "accuracy_pct": 95.5,
+      "delta_acc_vs_f32_pct": -0.2,
+      "macro_f1_pct": 95.51,
+      "mae_steps": 0.045,
+      "acc_within_1_pct": 100.0,
+      "qwk": 0.9887,
+      "agreement_vs_f32_pct": 98.6,
+      "logit_mae": 0.1411,
+      "logit_max_err": 0.7095,
+      "max_abs_internal": 22.625,
+      "format_limit": 128.0,
+      "overflows": 0,
+      "confusion_matrix": [
+        [
+          196,
+          4,
+          0,
+          0,
+          0
+        ],
+        [
+          4,
+          191,
+          5,
+          0,
+          0
+        ],
+        [
+          0,
+          4,
+          192,
+          4,
+          0
+        ],
+        [
+          0,
+          0,
+          5,
+          190,
+          5
+        ],
+        [
+          0,
+          0,
+          0,
+          14,
+          186
+        ]
+      ]
+    },
+    {
+      "config": "Q8.8_LUT512",
+      "format": "Q8.8",
+      "lut_entries": 512,
+      "accuracy_pct": 95.7,
+      "delta_acc_vs_f32_pct": 0.0,
+      "macro_f1_pct": 95.71,
+      "mae_steps": 0.043,
+      "acc_within_1_pct": 100.0,
+      "qwk": 0.9892,
+      "agreement_vs_f32_pct": 99.2,
+      "logit_mae": 0.1385,
+      "logit_max_err": 0.6797,
+      "max_abs_internal": 22.539,
+      "format_limit": 128.0,
+      "overflows": 0,
+      "confusion_matrix": [
+        [
+          196,
+          4,
+          0,
+          0,
+          0
+        ],
+        [
+          3,
+          193,
+          4,
+          0,
+          0
+        ],
+        [
+          0,
+          4,
+          190,
+          6,
+          0
+        ],
+        [
+          0,
+          0,
+          5,
+          191,
+          4
+        ],
+        [
+          0,
+          0,
+          0,
+          13,
+          187
+        ]
+      ]
+    },
+    {
+      "config": "Q8.8_LUT1024",
+      "format": "Q8.8",
+      "lut_entries": 1024,
+      "accuracy_pct": 95.8,
+      "delta_acc_vs_f32_pct": 0.1,
+      "macro_f1_pct": 95.81,
+      "mae_steps": 0.042,
+      "acc_within_1_pct": 100.0,
+      "qwk": 0.9894,
+      "agreement_vs_f32_pct": 98.9,
+      "logit_mae": 0.1303,
+      "logit_max_err": 0.6746,
+      "max_abs_internal": 22.543,
+      "format_limit": 128.0,
+      "overflows": 0,
+      "confusion_matrix": [
+        [
+          196,
+          4,
+          0,
+          0,
+          0
+        ],
+        [
+          2,
+          193,
+          5,
+          0,
+          0
+        ],
+        [
+          0,
+          4,
+          191,
+          5,
+          0
+        ],
+        [
+          0,
+          0,
+          5,
+          191,
+          4
+        ],
+        [
+          0,
+          0,
+          0,
+          13,
+          187
+        ]
+      ]
+    },
+    {
+      "config": "Q6.10_LUT512",
+      "format": "Q6.10",
+      "lut_entries": 512,
+      "accuracy_pct": 96.1,
+      "delta_acc_vs_f32_pct": 0.4,
+      "macro_f1_pct": 96.11,
+      "mae_steps": 0.039,
+      "acc_within_1_pct": 100.0,
+      "qwk": 0.9902,
+      "agreement_vs_f32_pct": 99.2,
+      "logit_mae": 0.0442,
+      "logit_max_err": 0.2491,
+      "max_abs_internal": 22.559,
+      "format_limit": 32.0,
+      "overflows": 0,
+      "confusion_matrix": [
+        [
+          197,
+          3,
+          0,
+          0,
+          0
+        ],
+        [
+          3,
+          192,
+          5,
+          0,
+          0
+        ],
+        [
+          0,
+          3,
+          192,
+          5,
+          0
+        ],
+        [
+          0,
+          0,
+          3,
+          194,
+          3
+        ],
+        [
+          0,
+          0,
+          0,
+          14,
+          186
+        ]
+      ]
+    },
+    {
+      "config": "Q4.12_LUT512",
+      "format": "Q4.12",
+      "lut_entries": 512,
+      "accuracy_pct": 77.7,
+      "delta_acc_vs_f32_pct": -18.0,
+      "macro_f1_pct": 71.21,
+      "mae_steps": 0.223,
+      "acc_within_1_pct": 100.0,
+      "qwk": 0.9344,
+      "agreement_vs_f32_pct": 80.4,
+      "logit_mae": 2.2808,
+      "logit_max_err": 14.5574,
+      "max_abs_internal": 8.0,
+      "format_limit": 8.0,
+      "overflows": 3114,
+      "confusion_matrix": [
+        [
+          197,
+          3,
+          0,
+          0,
+          0
+        ],
+        [
+          3,
+          191,
+          6,
+          0,
+          0
+        ],
+        [
+          0,
+          2,
+          192,
+          6,
+          0
+        ],
+        [
+          0,
+          0,
+          3,
+          197,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          200,
+          0
+        ]
+      ]
+    }
+  ],
+  "exported_headers": {
+    "c_hls": "c:\\Users\\rgadea\\Documents\\Proyecto_CIAICO\\hil_afe_rp2\\drt_sintetico\\results\\validacion_q88\\bisweep_gru_Q88_yake_v0_4p_coral.h",
+    "svh_rtl": "c:\\Users\\rgadea\\Documents\\Proyecto_CIAICO\\hil_afe_rp2\\drt_sintetico\\results\\validacion_q88\\bisweep_gru_Q88_yake_v0_4p_coral.svh"
+  },
+  "figure": "c:\\Users\\rgadea\\Documents\\Proyecto_CIAICO\\hil_afe_rp2\\drt_sintetico\\results\\validacion_q88\\fig_validacion_q88_yake_v0_4p_coral.png"
+}

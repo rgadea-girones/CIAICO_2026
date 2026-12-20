@@ -1,0 +1,459 @@
+{
+  "metadata": {
+    "schema_version": "1.1",
+    "task_name": "yake_5niveles",
+    "ordinal_order": [
+      "A",
+      "B+",
+      "B",
+      "B-",
+      "C"
+    ],
+    "recommended_loss_mode": "coral",
+    "status": "provisional_3p_lowfreq_prior_from_lomosP1P2_20240430_clasificado_experto_filtrado_total",
+    "description": "Plantilla de priors biofisicos DRT (v0) para clasificacion ordinal en 5 niveles de YAKE (Burnt Tuna Syndrome) en atun: A (optimo, sin yake), B+ (incipiente), B (moderado), B- (marcado) y C (yake severo). Totalmente compatible con generador_drt_sintetico.py, recalibrar_priors_drt_reales.py, entrenar_bisweep_gru_drt.py (--loss-mode coral) y verificar_cuantizacion_q88_bisweep_gru.py.",
+    "measurement_state_note": "Los valores v0 siguen la escala de impedancia de tejido congelado del AFE_ver06 (R_inf ~ 1.1-1.4 kOhm, dR_beta1 ~ 2.0-7.8 kOhm). Al ejecutar recalibrar_priors_drt_reales.py con medidas experimentales 4P reales (tanto en atun congelado como en fresco/refrigerado de 100-1500 Ohm, cubierto por el rango shunt de 100 Ohm del AFE_ver06), todos los parametros R_inf, dR, f_c y alpha se reescalaran automaticamente.",
+    "references": [
+      "Davila et al. / UPV-CIAICO: deteccion de syndrome Burnt Tuna (YAKE) por espectroscopia de bioimpedancia 4P y Edge AI",
+      "Lagos-Soto et al. (2026), Food Bioprocess Technol., DOI 10.1007/s11947-026-04526-4 (estructura bimodal beta1/beta2 en Thunnus albacares)",
+      "Fuoss & Kirkwood / Cole-Cole exact analytical DRT (depresion de arco alpha -> ensanchamiento natural de gamma(ln tau))",
+      "Cao, Mirjalili & Raschka (2020), Pattern Recognition Letters — CORAL (Consistent Rank Logits) para clasificacion ordinal"
+    ],
+    "warning": "Plantilla provisional (v0) basada en progresion biofisica monotona esperada (perdida progresiva de integridad membranal, desnaturalizacion proteica y aumento de fluido extracelular libre desde A hasta C). Recalibrar obligatoriamente con medidas 4P etiquetadas por panel sensorial/colorimetro mediante recalibrar_priors_drt_reales.py antes de uso operativo.",
+    "calibrated_at": "2026-12-20T19:34:56",
+    "calibration_summary": {
+      "source": "lomosP1P2_20240430_clasificado_experto_filtrado_total.hdf (map={'0': 'A', '1': 'B+', '2': 'B', '3': 'B-', '4': 'C'}), banda [500 Hz, 1000.0 kHz]",
+      "sweeps_total": 263,
+      "sweeps_passed_linkk": 170,
+      "sweeps_rejected_linkk": 93,
+      "max_kk_rms_pct": 2.5,
+      "lambda_gcv_uniform": 0.0010000000000000002,
+      "counts_per_class": {
+        "A": 71,
+        "B+": 19,
+        "B": 37,
+        "B-": 5,
+        "C": 38
+      }
+    }
+  },
+  "drt_grid": {
+    "f_tau_min_hz": 50.0,
+    "f_tau_max_hz": 2000000.0,
+    "n_tau_nodes": 96
+  },
+  "hil_16poles": {
+    "n_poles": 16,
+    "f_pole_min_hz": 120.0,
+    "f_pole_max_hz": 1200000.0,
+    "fs_hz": 125000000.0,
+    "coeff_bits": 18,
+    "acc_bits": 40,
+    "adc_dac_bits": 14
+  },
+  "afe_ver06": {
+    "r_in_tia_ohm": 50.0,
+    "r_sw_on_ohm": 7.5,
+    "c_u8_off_f": 1.3e-11,
+    "c_in_ina_f": 3e-12,
+    "c_tz_total_f": 9.35e-11,
+    "r_rc_ohm": 49.9,
+    "c_rc_f": 1.5e-10,
+    "f_p_ad844_hz": 60000000.0,
+    "f_p_ina_gd_hz": 11000000.0,
+    "equiv_rel_noise_std": 0.0015,
+    "autoshunt_thresholds_ohm": [
+      {
+        "z_gt": 8000.0,
+        "r_shunt": 2000.0
+      },
+      {
+        "z_gt": 3000.0,
+        "r_shunt": 1000.0
+      },
+      {
+        "z_gt": 1200.0,
+        "r_shunt": 500.0
+      },
+      {
+        "z_gt": 0.0,
+        "r_shunt": 100.0
+      }
+    ]
+  },
+  "contacts_4p": {
+    "r_force_log10_min": 2.7,
+    "r_force_log10_max": 4.3,
+    "r_sense_log10_min": 3.0,
+    "r_sense_log10_max": 4.7,
+    "asymmetry_min": 0.85,
+    "asymmetry_max": 1.15
+  },
+  "classes": {
+    "A": {
+      "class_id": 0,
+      "label": "A (Calidad optima sashimi - sin YAKE, membranas intactas)",
+      "R_inf_ohm": {
+        "mean": 2586.9296,
+        "std": 2522.5308,
+        "min": 50.0,
+        "max": 8886.8165
+      },
+      "beta1_cole": {
+        "description": "Arco beta1 integro: alta barrera membranal, retencion de agua optima y baja dispersion (alpha alto)",
+        "dR_ohm": {
+          "mean": 85105.1463,
+          "std": 48164.5036,
+          "min": 50.0,
+          "max": 202729.0358
+        },
+        "f_c_hz": {
+          "mean": 22168.2607,
+          "std": 21839.7432,
+          "min": 2000.0,
+          "max": 80340.9211
+        },
+        "alpha": {
+          "mean": 0.7164,
+          "std": 0.1409,
+          "min": 0.35,
+          "max": 0.95
+        }
+      },
+      "beta2_gauss": {
+        "description": "Proceso secundario beta2 (interfaz microestructura hielo/matriz miofibrilar)",
+        "dR_ohm": {
+          "mean": 15018.5552,
+          "std": 8499.6183,
+          "min": 10.0,
+          "max": 35775.7122
+        },
+        "f_c_hz": {
+          "mean": 140000.0,
+          "std": 20000.0,
+          "min": 80000.0,
+          "max": 230000.0
+        },
+        "sigma_ln": {
+          "mean": 0.44,
+          "std": 0.055,
+          "min": 0.28,
+          "max": 0.68
+        }
+      },
+      "alpha_lf_gauss": {
+        "description": "Dispersion alfa de baja frecuencia (difusion ionica extracelular < 1 kHz)",
+        "dR_ohm": {
+          "mean": 2510036.5733,
+          "std": 4783902.3813,
+          "min": 10.0,
+          "max": 15562612.1054
+        },
+        "f_c_hz": {
+          "mean": 309.0929,
+          "std": 330.8448,
+          "min": 60.0,
+          "max": 1200.0
+        },
+        "sigma_ln": {
+          "mean": 0.54,
+          "std": 0.065,
+          "min": 0.35,
+          "max": 0.82
+        }
+      }
+    },
+    "B+": {
+      "class_id": 1,
+      "label": "B+ (YAKE incipiente / muy leve - inicio de acidificacion)",
+      "R_inf_ohm": {
+        "mean": 2409.5971,
+        "std": 2824.079,
+        "min": 50.0,
+        "max": 10243.0393
+      },
+      "beta1_cole": {
+        "description": "Descenso ~22% de dR_beta1, ligero desplazamiento de f_c y ensanchamiento moderado del arco",
+        "dR_ohm": {
+          "mean": 97927.9263,
+          "std": 77128.8029,
+          "min": 50.0,
+          "max": 294621.2533
+        },
+        "f_c_hz": {
+          "mean": 27047.0843,
+          "std": 21338.7142,
+          "min": 2000.0,
+          "max": 76405.9581
+        },
+        "alpha": {
+          "mean": 0.6939,
+          "std": 0.1197,
+          "min": 0.4128,
+          "max": 0.8868
+        }
+      },
+      "beta2_gauss": {
+        "description": "Ligero incremento de heterogeneidad interfacial beta2",
+        "dR_ohm": {
+          "mean": 17281.3988,
+          "std": 13610.9652,
+          "min": 10.0,
+          "max": 51991.9859
+        },
+        "f_c_hz": {
+          "mean": 162000.0,
+          "std": 23000.0,
+          "min": 90000.0,
+          "max": 265000.0
+        },
+        "sigma_ln": {
+          "mean": 0.5,
+          "std": 0.06,
+          "min": 0.32,
+          "max": 0.75
+        }
+      },
+      "alpha_lf_gauss": {
+        "description": "Dispersion alfa de baja frecuencia",
+        "dR_ohm": {
+          "mean": 4416697.1961,
+          "std": 9991736.2904,
+          "min": 10.0,
+          "max": 27699409.0256
+        },
+        "f_c_hz": {
+          "mean": 278.3518,
+          "std": 326.5807,
+          "min": 60.0,
+          "max": 1200.0
+        },
+        "sigma_ln": {
+          "mean": 0.56,
+          "std": 0.068,
+          "min": 0.35,
+          "max": 0.85
+        }
+      }
+    },
+    "B": {
+      "class_id": 2,
+      "label": "B (YAKE moderado - desnaturalizacion proteica parcial y exudacion)",
+      "R_inf_ohm": {
+        "mean": 1781.1592,
+        "std": 1493.3957,
+        "min": 50.0,
+        "max": 6310.953
+      },
+      "beta1_cole": {
+        "description": "Caida ~42% de barrera membranal, desplazamiento claro de f_c y depresion de arco (alpha ~ 0.68)",
+        "dR_ohm": {
+          "mean": 98154.1923,
+          "std": 59239.729,
+          "min": 50.0,
+          "max": 245194.9538
+        },
+        "f_c_hz": {
+          "mean": 21404.6279,
+          "std": 19754.6427,
+          "min": 2000.0,
+          "max": 69712.9736
+        },
+        "alpha": {
+          "mean": 0.7243,
+          "std": 0.1287,
+          "min": 0.35,
+          "max": 0.9115
+        }
+      },
+      "beta2_gauss": {
+        "description": "Interfaz proteina desnaturalizada/fluido en HF con mayor anchura espectral",
+        "dR_ohm": {
+          "mean": 17321.3281,
+          "std": 10454.0698,
+          "min": 10.0,
+          "max": 43269.6977
+        },
+        "f_c_hz": {
+          "mean": 188000.0,
+          "std": 28000.0,
+          "min": 100000.0,
+          "max": 305000.0
+        },
+        "sigma_ln": {
+          "mean": 0.57,
+          "std": 0.068,
+          "min": 0.36,
+          "max": 0.84
+        }
+      },
+      "alpha_lf_gauss": {
+        "description": "Dispersion alfa de baja frecuencia",
+        "dR_ohm": {
+          "mean": 1220776.1153,
+          "std": 4308177.9877,
+          "min": 10.0,
+          "max": 9575909.4513
+        },
+        "f_c_hz": {
+          "mean": 172.6889,
+          "std": 86.9976,
+          "min": 60.0,
+          "max": 345.2454
+        },
+        "sigma_ln": {
+          "mean": 0.59,
+          "std": 0.072,
+          "min": 0.36,
+          "max": 0.88
+        }
+      }
+    },
+    "B-": {
+      "class_id": 3,
+      "label": "B- (YAKE marcado - carne palida/opaca y perdida severa de retencion)",
+      "R_inf_ohm": {
+        "mean": 1682.0459,
+        "std": 1035.3845,
+        "min": 50.0,
+        "max": 3173.8599
+      },
+      "beta1_cole": {
+        "description": "Caida ~60% de dR_beta1 por ruptura extendida del sarcolema y aumento de conductividad extracelular",
+        "dR_ohm": {
+          "mean": 117584.5307,
+          "std": 38650.5839,
+          "min": 54099.0786,
+          "max": 177670.0694
+        },
+        "f_c_hz": {
+          "mean": 14194.3312,
+          "std": 5630.5375,
+          "min": 7595.379,
+          "max": 24623.4575
+        },
+        "alpha": {
+          "mean": 0.7295,
+          "std": 0.0704,
+          "min": 0.6072,
+          "max": 0.8399
+        }
+      },
+      "beta2_gauss": {
+        "description": "Dispersion interfacial residual muy ensanchada en HF",
+        "dR_ohm": {
+          "mean": 20750.2113,
+          "std": 6820.6913,
+          "min": 9546.8962,
+          "max": 31353.5417
+        },
+        "f_c_hz": {
+          "mean": 215000.0,
+          "std": 33000.0,
+          "min": 115000.0,
+          "max": 350000.0
+        },
+        "sigma_ln": {
+          "mean": 0.64,
+          "std": 0.075,
+          "min": 0.4,
+          "max": 0.9
+        }
+      },
+      "alpha_lf_gauss": {
+        "description": "Dispersion alfa de baja frecuencia",
+        "dR_ohm": {
+          "mean": 46649.6133,
+          "std": 23076.5531,
+          "min": 12482.5139,
+          "max": 84387.765
+        },
+        "f_c_hz": {
+          "mean": 182.1964,
+          "std": 62.5597,
+          "min": 74.7969,
+          "max": 276.1123
+        },
+        "sigma_ln": {
+          "mean": 0.61,
+          "std": 0.075,
+          "min": 0.38,
+          "max": 0.9
+        }
+      }
+    },
+    "C": {
+      "class_id": 4,
+      "label": "C (YAKE severo / atun quemado - colapso membranal generalizado)",
+      "R_inf_ohm": {
+        "mean": 3504.5619,
+        "std": 3252.8209,
+        "min": 50.0,
+        "max": 10811.6563
+      },
+      "beta1_cole": {
+        "description": "Colapso ~75% del arco beta1, f_c muy desplazada a HF y arco fuertemente deprimido (alpha ~ 0.52)",
+        "dR_ohm": {
+          "mean": 148885.4849,
+          "std": 190363.6982,
+          "min": 50.0,
+          "max": 431016.4909
+        },
+        "f_c_hz": {
+          "mean": 26569.6559,
+          "std": 45049.5311,
+          "min": 2000.0,
+          "max": 90830.8181
+        },
+        "alpha": {
+          "mean": 0.6899,
+          "std": 0.1447,
+          "min": 0.35,
+          "max": 0.9397
+        }
+      },
+      "beta2_gauss": {
+        "description": "Proceso interfacial residual altamente heterogeneo",
+        "dR_ohm": {
+          "mean": 26273.9091,
+          "std": 33593.5938,
+          "min": 10.0,
+          "max": 76061.7337
+        },
+        "f_c_hz": {
+          "mean": 245000.0,
+          "std": 38000.0,
+          "min": 130000.0,
+          "max": 400000.0
+        },
+        "sigma_ln": {
+          "mean": 0.7,
+          "std": 0.08,
+          "min": 0.44,
+          "max": 0.96
+        }
+      },
+      "alpha_lf_gauss": {
+        "description": "Dispersion alfa de baja frecuencia",
+        "dR_ohm": {
+          "mean": 6011578.5827,
+          "std": 9321812.8185,
+          "min": 10.0,
+          "max": 30842395.5237
+        },
+        "f_c_hz": {
+          "mean": 217.7068,
+          "std": 276.0239,
+          "min": 60.0,
+          "max": 806.7068
+        },
+        "sigma_ln": {
+          "mean": 0.64,
+          "std": 0.08,
+          "min": 0.4,
+          "max": 0.94
+        }
+      }
+    }
+  }
+}

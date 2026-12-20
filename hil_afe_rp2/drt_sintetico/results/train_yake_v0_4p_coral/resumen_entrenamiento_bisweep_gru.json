@@ -1,0 +1,125 @@
+{
+  "dataset": "dataset_drt_yake_5niveles_5000m_100f.npz",
+  "cal_mode": "none",
+  "r_contact_nom_ohm": 7000.0,
+  "loss_mode": "coral",
+  "coral_thresholds": [
+    -2.4023079872131348,
+    1.0819337368011475,
+    4.773226261138916,
+    8.987056732177734
+  ],
+  "device": "cpu",
+  "n_params": 964,
+  "feature_mode": "mag_phase_re_im",
+  "feature_names": [
+    "log10(|Z|)",
+    "Fase (deg)",
+    "cos(phi)",
+    "sin(phi)"
+  ],
+  "class_names": [
+    "A",
+    "B+",
+    "B",
+    "B-",
+    "C"
+  ],
+  "epochs_run": 120,
+  "train_time_s": 223.537,
+  "test_metrics": {
+    "accuracy": 0.957,
+    "macro_f1": 0.9571,
+    "mae_steps": 0.043,
+    "acc_within_1": 1.0,
+    "qwk": 0.9892,
+    "confusion_matrix": [
+      [
+        196,
+        4,
+        0,
+        0,
+        0
+      ],
+      [
+        4,
+        191,
+        5,
+        0,
+        0
+      ],
+      [
+        0,
+        3,
+        190,
+        7,
+        0
+      ],
+      [
+        0,
+        0,
+        3,
+        193,
+        4
+      ],
+      [
+        0,
+        0,
+        0,
+        13,
+        187
+      ]
+    ],
+    "per_class": {
+      "A": {
+        "precision": 0.98,
+        "recall": 0.98,
+        "f1": 0.98,
+        "support": 200
+      },
+      "B+": {
+        "precision": 0.9646,
+        "recall": 0.955,
+        "f1": 0.9598,
+        "support": 200
+      },
+      "B": {
+        "precision": 0.9596,
+        "recall": 0.95,
+        "f1": 0.9548,
+        "support": 200
+      },
+      "B-": {
+        "precision": 0.9061,
+        "recall": 0.965,
+        "f1": 0.9346,
+        "support": 200
+      },
+      "C": {
+        "precision": 0.9791,
+        "recall": 0.935,
+        "f1": 0.9565,
+        "support": 200
+      }
+    }
+  },
+  "contact_shortcut_audit": {
+    "R_sp_q25_ohm": 2581.0,
+    "R_sp_q75_ohm": 17735.0,
+    "acc_low_contact": 0.94,
+    "acc_high_contact": 0.964,
+    "delta_acc_high_minus_low": 0.024
+  },
+  "spectral_explainability": {
+    "method": "Integrated Gradients (PyTorch)",
+    "importance_sub_100kHz_pct": 42.67,
+    "importance_above_100kHz_pct": 57.33,
+    "top5_freqs_kHz": [
+      1000.0,
+      932.6,
+      869.75,
+      811.13,
+      756.46
+    ]
+  }
+}

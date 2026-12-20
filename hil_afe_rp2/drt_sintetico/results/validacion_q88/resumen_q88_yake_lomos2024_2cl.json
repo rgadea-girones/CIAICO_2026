@@ -1,0 +1,180 @@
+{
+  "tag": "yake_lomos2024_2cl",
+  "loss_mode": "ce",
+  "coral_thresholds": null,
+  "checkpoint": "c:\\Users\\rgadea\\Documents\\Proyecto_CIAICO\\hil_afe_rp2\\drt_sintetico\\results\\train_yake_lomos2024_2cl\\bisweep_gru_best.pt",
+  "dataset": "c:\\Users\\rgadea\\Documents\\Proyecto_CIAICO\\hil_afe_rp2\\drt_sintetico\\results\\yake_calibrado_lomos2024\\dataset_drt_yake_2clases_5000m_100f.npz",
+  "float32_ref": {
+    "accuracy": 0.709,
+    "macro_f1": 0.7022,
+    "mae_steps": 0.291,
+    "acc_within_1": 1.0,
+    "qwk": 0.4059,
+    "confusion_matrix": [
+      [
+        279,
+        121
+      ],
+      [
+        170,
+        430
+      ]
+    ],
+    "per_class": {
+      "Sin_YAKE(A,B+)": {
+        "precision": 0.6214,
+        "recall": 0.6975,
+        "f1": 0.6572,
+        "support": 400
+      },
+      "Con_YAKE(B,B-,C)": {
+        "precision": 0.7804,
+        "recall": 0.7167,
+        "f1": 0.7472,
+        "support": 600
+      }
+    }
+  },
+  "fixed_point_sweep": [
+    {
+      "config": "Q8.8_LUT256",
+      "format": "Q8.8",
+      "lut_entries": 256,
+      "accuracy_pct": 71.0,
+      "delta_acc_vs_f32_pct": 0.1,
+      "macro_f1_pct": 70.24,
+      "mae_steps": 0.29,
+      "acc_within_1_pct": 100.0,
+      "qwk": 0.4057,
+      "agreement_vs_f32_pct": 97.5,
+      "logit_mae": 0.063,
+      "logit_max_err": 0.9647,
+      "max_abs_internal": 10.332,
+      "format_limit": 128.0,
+      "overflows": 0,
+      "confusion_matrix": [
+        [
+          275,
+          125
+        ],
+        [
+          165,
+          435
+        ]
+      ]
+    },
+    {
+      "config": "Q8.8_LUT512",
+      "format": "Q8.8",
+      "lut_entries": 512,
+      "accuracy_pct": 71.0,
+      "delta_acc_vs_f32_pct": 0.1,
+      "macro_f1_pct": 70.28,
+      "mae_steps": 0.29,
+      "acc_within_1_pct": 100.0,
+      "qwk": 0.4067,
+      "agreement_vs_f32_pct": 98.3,
+      "logit_mae": 0.0406,
+      "logit_max_err": 0.5905,
+      "max_abs_internal": 10.336,
+      "format_limit": 128.0,
+      "overflows": 0,
+      "confusion_matrix": [
+        [
+          277,
+          123
+        ],
+        [
+          167,
+          433
+        ]
+      ]
+    },
+    {
+      "config": "Q8.8_LUT1024",
+      "format": "Q8.8",
+      "lut_entries": 1024,
+      "accuracy_pct": 71.1,
+      "delta_acc_vs_f32_pct": 0.2,
+      "macro_f1_pct": 70.37,
+      "mae_steps": 0.289,
+      "acc_within_1_pct": 100.0,
+      "qwk": 0.4085,
+      "agreement_vs_f32_pct": 99.0,
+      "logit_mae": 0.0323,
+      "logit_max_err": 0.3142,
+      "max_abs_internal": 10.332,
+      "format_limit": 128.0,
+      "overflows": 0,
+      "confusion_matrix": [
+        [
+          277,
+          123
+        ],
+        [
+          166,
+          434
+        ]
+      ]
+    },
+    {
+      "config": "Q6.10_LUT512",
+      "format": "Q6.10",
+      "lut_entries": 512,
+      "accuracy_pct": 70.8,
+      "delta_acc_vs_f32_pct": -0.1,
+      "macro_f1_pct": 70.09,
+      "mae_steps": 0.292,
+      "acc_within_1_pct": 100.0,
+      "qwk": 0.4031,
+      "agreement_vs_f32_pct": 99.3,
+      "logit_mae": 0.0265,
+      "logit_max_err": 0.9884,
+      "max_abs_internal": 10.32,
+      "format_limit": 32.0,
+      "overflows": 0,
+      "confusion_matrix": [
+        [
+          277,
+          123
+        ],
+        [
+          169,
+          431
+        ]
+      ]
+    },
+    {
+      "config": "Q4.12_LUT512",
+      "format": "Q4.12",
+      "lut_entries": 512,
+      "accuracy_pct": 71.0,
+      "delta_acc_vs_f32_pct": 0.1,
+      "macro_f1_pct": 70.31,
+      "mae_steps": 0.29,
+      "acc_within_1_pct": 100.0,
+      "qwk": 0.4077,
+      "agreement_vs_f32_pct": 99.3,
+      "logit_mae": 0.0262,
+      "logit_max_err": 0.561,
+      "max_abs_internal": 8.0,
+      "format_limit": 8.0,
+      "overflows": 1766,
+      "confusion_matrix": [
+        [
+          279,
+          121
+        ],
+        [
+          169,
+          431
+        ]
+      ]
+    }
+  ],
+  "exported_headers": {
+    "c_hls": "c:\\Users\\rgadea\\Documents\\Proyecto_CIAICO\\hil_afe_rp2\\drt_sintetico\\results\\validacion_q88\\bisweep_gru_Q88_yake_lomos2024_2cl.h",
+    "svh_rtl": "c:\\Users\\rgadea\\Documents\\Proyecto_CIAICO\\hil_afe_rp2\\drt_sintetico\\results\\validacion_q88\\bisweep_gru_Q88_yake_lomos2024_2cl.svh"
+  },
+  "figure": "c:\\Users\\rgadea\\Documents\\Proyecto_CIAICO\\hil_afe_rp2\\drt_sintetico\\results\\validacion_q88\\fig_validacion_q88_yake_lomos2024_2cl.png"
+}

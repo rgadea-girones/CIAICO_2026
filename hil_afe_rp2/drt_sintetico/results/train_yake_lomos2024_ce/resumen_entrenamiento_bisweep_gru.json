@@ -1,0 +1,120 @@
+{
+  "dataset": "dataset_drt_yake_5niveles_5000m_100f.npz",
+  "cal_mode": "none",
+  "r_contact_nom_ohm": 7000.0,
+  "loss_mode": "ce",
+  "coral_thresholds": null,
+  "device": "cpu",
+  "n_params": 1029,
+  "feature_mode": "mag_phase_re_im",
+  "feature_names": [
+    "log10(|Z|)",
+    "Fase (deg)",
+    "cos(phi)",
+    "sin(phi)"
+  ],
+  "class_names": [
+    "A",
+    "B+",
+    "B",
+    "B-",
+    "C"
+  ],
+  "epochs_run": 100,
+  "train_time_s": 113.144,
+  "test_metrics": {
+    "accuracy": 0.587,
+    "macro_f1": 0.5772,
+    "mae_steps": 0.768,
+    "acc_within_1": 0.758,
+    "qwk": 0.5553,
+    "confusion_matrix": [
+      [
+        101,
+        29,
+        63,
+        3,
+        4
+      ],
+      [
+        57,
+        44,
+        60,
+        0,
+        39
+      ],
+      [
+        47,
+        15,
+        119,
+        9,
+        10
+      ],
+      [
+        0,
+        0,
+        1,
+        199,
+        0
+      ],
+      [
+        16,
+        31,
+        29,
+        0,
+        124
+      ]
+    ],
+    "per_class": {
+      "A": {
+        "precision": 0.457,
+        "recall": 0.505,
+        "f1": 0.4798,
+        "support": 200
+      },
+      "B+": {
+        "precision": 0.3697,
+        "recall": 0.22,
+        "f1": 0.2759,
+        "support": 200
+      },
+      "B": {
+        "precision": 0.4375,
+        "recall": 0.595,
+        "f1": 0.5042,
+        "support": 200
+      },
+      "B-": {
+        "precision": 0.9431,
+        "recall": 0.995,
+        "f1": 0.9684,
+        "support": 200
+      },
+      "C": {
+        "precision": 0.7006,
+        "recall": 0.62,
+        "f1": 0.6578,
+        "support": 200
+      }
+    }
+  },
+  "contact_shortcut_audit": {
+    "R_sp_q25_ohm": 2581.0,
+    "R_sp_q75_ohm": 17735.0,
+    "acc_low_contact": 0.608,
+    "acc_high_contact": 0.572,
+    "delta_acc_high_minus_low": -0.036
+  },
+  "spectral_explainability": {
+    "method": "Integrated Gradients (PyTorch)",
+    "importance_sub_100kHz_pct": 95.86,
+    "importance_above_100kHz_pct": 4.14,
+    "top5_freqs_kHz": [
+      1.0,
+      1.07,
+      2.66,
+      2.85,
+      2.48
+    ]
+  }
+}

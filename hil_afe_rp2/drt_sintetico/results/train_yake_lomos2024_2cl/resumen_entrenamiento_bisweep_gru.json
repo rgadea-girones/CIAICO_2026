@@ -1,0 +1,72 @@
+{
+  "dataset": "dataset_drt_yake_2clases_5000m_100f.npz",
+  "cal_mode": "none",
+  "r_contact_nom_ohm": 7000.0,
+  "loss_mode": "ce",
+  "coral_thresholds": null,
+  "device": "cpu",
+  "n_params": 978,
+  "feature_mode": "mag_phase_re_im",
+  "feature_names": [
+    "log10(|Z|)",
+    "Fase (deg)",
+    "cos(phi)",
+    "sin(phi)"
+  ],
+  "class_names": [
+    "Sin_YAKE(A,B+)",
+    "Con_YAKE(B,B-,C)"
+  ],
+  "epochs_run": 90,
+  "train_time_s": 135.311,
+  "test_metrics": {
+    "accuracy": 0.709,
+    "macro_f1": 0.7022,
+    "mae_steps": 0.291,
+    "acc_within_1": 1.0,
+    "qwk": 0.4059,
+    "confusion_matrix": [
+      [
+        279,
+        121
+      ],
+      [
+        170,
+        430
+      ]
+    ],
+    "per_class": {
+      "Sin_YAKE(A,B+)": {
+        "precision": 0.6214,
+        "recall": 0.6975,
+        "f1": 0.6572,
+        "support": 400
+      },
+      "Con_YAKE(B,B-,C)": {
+        "precision": 0.7804,
+        "recall": 0.7167,
+        "f1": 0.7472,
+        "support": 600
+      }
+    }
+  },
+  "contact_shortcut_audit": {
+    "R_sp_q25_ohm": 2782.2,
+    "R_sp_q75_ohm": 18066.7,
+    "acc_low_contact": 0.74,
+    "acc_high_contact": 0.68,
+    "delta_acc_high_minus_low": -0.06
+  },
+  "spectral_explainability": {
+    "method": "Integrated Gradients (PyTorch)",
+    "importance_sub_100kHz_pct": 62.5,
+    "importance_above_100kHz_pct": 37.5,
+    "top5_freqs_kHz": [
+      1.0,
+      1000.0,
+      1.07,
+      932.6,
+      869.75
+    ]
+  }
+}

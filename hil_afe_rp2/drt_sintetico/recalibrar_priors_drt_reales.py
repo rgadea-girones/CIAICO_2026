@@ -146,15 +146,15 @@ def load_sweeps_from_h5(
             i0, i1 = int(row["Primero"]), int(row["Ultimo"])
             sub = tb.iloc[i0 : i1 + 1].sort_values("Freq")
             freqs = sub["Freq"].to_numpy(dtype=np.float64)
-            if "R" in sub.columns and "X" in sub.columns:
-                Z = sub["R"].to_numpy(dtype=np.float64) + 1j * sub["X"].to_numpy(dtype=np.float64)
-            else:
+            if "Z_mod" in sub.columns and "Z_Fase" in sub.columns:
                 z_mag = sub["Z_mod"].to_numpy(dtype=np.float64)
                 fa_val = sub["Z_Fase"].to_numpy(dtype=np.float64)
                 fa_rad = np.radians(fa_val) if np.max(np.abs(fa_val)) > 3.5 else fa_val
                 Z = z_mag * np.exp(1j * fa_rad)
+            else:
+                Z = sub["R"].to_numpy(dtype=np.float64) + 1j * sub["X"].to_numpy(dtype=np.float64)
 
-            # Filtrar banda de frecuencias y eliminar glitches/overflows (|Z| > 10 MOhm)
+            # Filtrar banda de frecuencias y eliminar glitches/overflows/R<0 (|Z| > 10 MOhm)
             mask = (
                 (freqs >= fmin_hz)
                 & (freqs <= fmax_hz)
@@ -162,6 +162,7 @@ def load_sweeps_from_h5(
                 & np.isfinite(Z.imag)
                 & (np.abs(Z) > 1.0)
                 & (np.abs(Z) < 1e7)
+                & (Z.real > 0.0)
             )
             if np.sum(mask) < 15:
                 continue

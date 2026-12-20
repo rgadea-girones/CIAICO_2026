@@ -1,0 +1,125 @@
+{
+  "dataset": "dataset_drt_yake_5niveles_5000m_100f.npz",
+  "cal_mode": "none",
+  "r_contact_nom_ohm": 7000.0,
+  "loss_mode": "coral",
+  "coral_thresholds": [
+    -1.6616376638412476,
+    -0.4817214012145996,
+    0.7089921236038208,
+    2.135267734527588
+  ],
+  "device": "cpu",
+  "n_params": 964,
+  "feature_mode": "mag_phase_re_im",
+  "feature_names": [
+    "log10(|Z|)",
+    "Fase (deg)",
+    "cos(phi)",
+    "sin(phi)"
+  ],
+  "class_names": [
+    "A",
+    "B+",
+    "B",
+    "B-",
+    "C"
+  ],
+  "epochs_run": 100,
+  "train_time_s": 87.154,
+  "test_metrics": {
+    "accuracy": 0.425,
+    "macro_f1": 0.4295,
+    "mae_steps": 0.762,
+    "acc_within_1": 0.84,
+    "qwk": 0.6529,
+    "confusion_matrix": [
+      [
+        51,
+        100,
+        42,
+        6,
+        1
+      ],
+      [
+        18,
+        79,
+        66,
+        29,
+        8
+      ],
+      [
+        13,
+        83,
+        65,
+        34,
+        5
+      ],
+      [
+        0,
+        3,
+        38,
+        128,
+        31
+      ],
+      [
+        0,
+        11,
+        42,
+        45,
+        102
+      ]
+    ],
+    "per_class": {
+      "A": {
+        "precision": 0.622,
+        "recall": 0.255,
+        "f1": 0.3617,
+        "support": 200
+      },
+      "B+": {
+        "precision": 0.2862,
+        "recall": 0.395,
+        "f1": 0.3319,
+        "support": 200
+      },
+      "B": {
+        "precision": 0.2569,
+        "recall": 0.325,
+        "f1": 0.287,
+        "support": 200
+      },
+      "B-": {
+        "precision": 0.5289,
+        "recall": 0.64,
+        "f1": 0.5792,
+        "support": 200
+      },
+      "C": {
+        "precision": 0.6939,
+        "recall": 0.51,
+        "f1": 0.5879,
+        "support": 200
+      }
+    }
+  },
+  "contact_shortcut_audit": {
+    "R_sp_q25_ohm": 2581.0,
+    "R_sp_q75_ohm": 17735.0,
+    "acc_low_contact": 0.432,
+    "acc_high_contact": 0.4,
+    "delta_acc_high_minus_low": -0.032
+  },
+  "spectral_explainability": {
+    "method": "Integrated Gradients (PyTorch)",
+    "importance_sub_100kHz_pct": 55.99,
+    "importance_above_100kHz_pct": 44.01,
+    "top5_freqs_kHz": [
+      1.0,
+      1000.0,
+      932.6,
+      869.75,
+      1.07
+    ]
+  }
+}
