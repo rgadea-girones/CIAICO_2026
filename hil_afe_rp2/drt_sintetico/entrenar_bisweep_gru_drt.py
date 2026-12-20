@@ -226,36 +226,88 @@ def compute_classification_metrics(
         }
 
     acc = float(np.trace(cm) / max(cm.sum(), 1))
+    # Metricas ordinales (utiles para C0/C1/C2 y YAKE A,B+,B,B-,C)
+    diff = np.abs(np.asarray(y_true, dtype=np.float64) - np.asarray(y_pred, dtype=np.float64))
+    mae_steps = float(np.mean(diff))
+    acc_within_1 = float(np.mean(diff <= 1.0))
+    # Quadratic Weighted Kappa (QWK)
+    n_tot = float(cm.sum())
+    if k > 1 and n_tot > 0:
+        w_mat = np.zeros((k, k), dtype=np.float64)
+        for i in range(k):
+            for j in range(k):
+                w_mat[i, j] = ((i - j) ** 2) / ((k - 1) ** 2)
+        hist_t = cm.sum(axis=1) / n_tot
+        hist_p = cm.sum(axis=0) / n_tot
+        exp_mat = np.outer(hist_t, hist_p)
+        obs_mat = cm / n_tot
+        denom = float(np.sum(w_mat * exp_mat))
+        qwk = 1.0 - float(np.sum(w_mat * obs_mat)) / denom if denom > 1e-12 else 1.0
+    else:
+        qwk = 1.0
+
     return {
         "accuracy": round(acc, 4),
         "macro_f1": round(float(np.mean(f1s)), 4),
+        "mae_steps": round(mae_steps, 4),
+        "acc_within_1": round(acc_within_1, 4),
+        "qwk": round(qwk, 4),
         "confusion_matrix": cm.tolist(),
         "per_class": per_class,
     }
 
 
 # ==============================================================================
-# 2. Arquitectura BiSweep-GRU en PyTorch + Integrated Gradients / SHAP
+# 2. Arquitectura BiSweep-GRU en PyTorch (Softmax CE u Ordinal CORAL) + SHAP/IG
 # ==============================================================================
-def build_torch_bisweep_gru(n_features: int, n_classes: int, hidden_dim: int = 8, dropout: float = 0.25):
+def build_torch_bisweep_gru(
+    n_features: int,
+    n_classes: int,
+    hidden_dim: int = 8,
+    dropout: float = 0.25,
+    loss_mode: str = "ce",
+):
     import torch
     import torch.nn as nn
+    import torch.nn.functional as F
 
     class BiSweepGRU(nn.Module):
         """
         Arquitectura BiSweep-GRU (CIAICO / Measurement):
           - forward_gru : barre 1 kHz -> 1 MHz (hidden_dim=8)
           - backward_gru: barre 1 MHz -> 1 kHz (hidden_dim=8)
-          - concat (16) -> Linear(16,16) + tanh + Dropout -> Linear(16, n_classes)
+          - concat (16) -> Linear(16,16) + tanh + Dropout -> cabeza:
+              * `ce`    : Linear(16, K)             (K logits para Softmax)
+              * `coral` : Linear(16, 1, bias=False) - umbrales ordenados t_1 < ... < t_{K-1}
+                          (1 producto escalar g(x) + K-1 comparadores en FPGA!)
         """
         def __init__(self):
             super().__init__()
+            self.loss_mode = loss_mode
+            self.n_classes = n_classes
             self.forward_gru = nn.GRU(n_features, hidden_dim, batch_first=True)
             self.backward_gru = nn.GRU(n_features, hidden_dim, batch_first=True)
             self.head_fc = nn.Linear(2 * hidden_dim, 16)
             self.head_act = nn.Tanh()
             self.head_drop = nn.Dropout(dropout)
-            self.classifier = nn.Linear(16, n_classes)
+            if loss_mode == "coral":
+                self.classifier = nn.Linear(16, 1, bias=False)
+                # Parametrizacion estrictamente ordenada: t_1 = t0, t_k = t_{k-1} + softplus(delta)
+                self.coral_t0 = nn.Parameter(torch.tensor([-0.5 * (n_classes - 2)], dtype=torch.float32))
+                if n_classes > 2:
+                    self.coral_deltas = nn.Parameter(torch.zeros(n_classes - 2, dtype=torch.float32))
+                else:
+                    self.register_parameter("coral_deltas", None)
+            elif loss_mode == "ce":
+                self.classifier = nn.Linear(16, n_classes)
+            else:
+                raise ValueError(f"loss_mode no reconocido: {loss_mode}")
+
+        def get_coral_thresholds(self) -> torch.Tensor:
+            if self.coral_deltas is None:
+                return self.coral_t0
+            gaps = F.softplus(self.coral_deltas) + 1e-3
+            return torch.cat([self.coral_t0, self.coral_t0 + torch.cumsum(gaps, dim=0)], dim=0)
 
         def encode(self, x: torch.Tensor) -> torch.Tensor:
             _, h_fwd = self.forward_gru(x)
@@ -266,9 +318,25 @@ def build_torch_bisweep_gru(n_features: int, n_classes: int, hidden_dim: int = 8
         def forward(self, x: torch.Tensor) -> torch.Tensor:
             emb = self.encode(x)
             h = self.head_drop(self.head_act(self.head_fc(emb)))
+            if self.loss_mode == "coral":
+                score = self.classifier(h)  # [N, 1] termometro g(x)
+                thresholds = self.get_coral_thresholds()  # [K-1]
+                return score - thresholds[None, :]        # [N, K-1] logits ordinales
             return self.classifier(h)
 
     return BiSweepGRU()
+
+
+def coral_targets_from_labels(y, n_classes: int):
+    import torch
+    ks = torch.arange(n_classes - 1, device=y.device)[None, :]
+    return (y[:, None] > ks).float()
+
+
+def predict_from_logits(logits, loss_mode: str):
+    if loss_mode == "coral":
+        return (logits > 0.0).sum(dim=1).long()
+    return logits.argmax(dim=1)
 
 
 def compute_frequency_attributions(
@@ -301,7 +369,11 @@ def compute_frequency_attributions(
         for a in alphas:
             x_interp = (baseline + a * (x_t - baseline)).detach().requires_grad_(True)
             logits = model(x_interp)
-            target_logits = logits.gather(1, y_t[:, None]).sum()
+            if getattr(model, "loss_mode", "ce") == "coral":
+                # En CORAL explicamos el termometro escalar de severidad g(x)
+                target_logits = logits.mean(dim=1).sum()
+            else:
+                target_logits = logits.gather(1, y_t[:, None]).sum()
             grads = torch.autograd.grad(target_logits, x_interp)[0]
             total_grads += grads
 
@@ -344,6 +416,10 @@ def export_q88_weights(model, out_npz: Path) -> None:
         key = name.replace(".", "_")
         arrays[f"{key}_f32"] = w
         arrays[f"{key}_q88"] = np.clip(np.round(w * 256.0), -32768, 32767).astype(np.int16)
+    if getattr(model, "loss_mode", "ce") == "coral":
+        thr = model.get_coral_thresholds().detach().cpu().numpy().astype(np.float32)
+        arrays["coral_thresholds_f32"] = thr
+        arrays["coral_thresholds_q88"] = np.clip(np.round(thr * 256.0), -32768, 32767).astype(np.int16)
     np.savez_compressed(out_npz, **arrays)
 
 
@@ -356,6 +432,7 @@ def train_and_evaluate(
     feature_mode: str = "mag_phase_re_im",
     cal_mode: str = "none",
     r_contact_nom_ohm: float = 7000.0,
+    loss_mode: str = "ce",
     hidden_dim: int = 8,
     epochs: int = 120,
     batch_size: int = 64,
@@ -391,13 +468,15 @@ def train_and_evaluate(
     va_y = torch.tensor(y_va, device=device)
     te_x = torch.tensor(X_te, device=device)
 
-    model = build_torch_bisweep_gru(X.shape[-1], n_classes, hidden_dim=hidden_dim).to(device)
+    model = build_torch_bisweep_gru(
+        X.shape[-1], n_classes, hidden_dim=hidden_dim, loss_mode=loss_mode
+    ).to(device)
     n_params = sum(p.numel() for p in model.parameters() if p.requires_grad)
     opt = torch.optim.Adam(model.parameters(), lr=lr)
-    crit = nn.CrossEntropyLoss()
+    crit = nn.BCEWithLogitsLoss() if loss_mode == "coral" else nn.CrossEntropyLoss()
 
     print("=" * 76)
-    print(f"Entrenando BiSweep-GRU ({n_params} params) en {device} | Dataset: {npz_path.name}")
+    print(f"Entrenando BiSweep-GRU [{loss_mode.upper()}] ({n_params} params) en {device} | Dataset: {npz_path.name}")
     print(f"Calibracion: {cal_mode} | Clases ({n_classes}): {class_names} | Features ({len(feat_names)}): {feat_names}")
     print(f"Split: train={len(idx_tr)}, val={len(idx_va)}, test={len(idx_te)}")
     print("=" * 76)
@@ -415,18 +494,24 @@ def train_and_evaluate(
             bx, by = bx.to(device), by.to(device)
             opt.zero_grad()
             logits = model(bx)
-            loss = crit(logits, by)
+            if loss_mode == "coral":
+                loss = crit(logits, coral_targets_from_labels(by, n_classes))
+            else:
+                loss = crit(logits, by)
             loss.backward()
             opt.step()
             tr_loss_sum += float(loss.item()) * len(by)
-            tr_correct += int((logits.argmax(dim=1) == by).sum().item())
+            tr_correct += int((predict_from_logits(logits, loss_mode) == by).sum().item())
             tr_n += len(by)
 
         model.eval()
         with torch.no_grad():
             va_logits = model(va_x)
-            va_loss = float(crit(va_logits, va_y).item())
-            va_acc = float((va_logits.argmax(dim=1) == va_y).float().mean().item())
+            if loss_mode == "coral":
+                va_loss = float(crit(va_logits, coral_targets_from_labels(va_y, n_classes)).item())
+            else:
+                va_loss = float(crit(va_logits, va_y).item())
+            va_acc = float((predict_from_logits(va_logits, loss_mode) == va_y).float().mean().item())
 
         tr_loss = tr_loss_sum / tr_n
         tr_acc = tr_correct / tr_n
@@ -455,11 +540,21 @@ def train_and_evaluate(
 
     with torch.no_grad():
         te_logits = model(te_x)
-        te_probs = torch.softmax(te_logits, dim=1).cpu().numpy()
-        te_pred = te_probs.argmax(axis=1)
+        te_pred = predict_from_logits(te_logits, loss_mode).cpu().numpy()
+        coral_thresholds = (
+            model.get_coral_thresholds().detach().cpu().numpy().tolist()
+            if loss_mode == "coral"
+            else None
+        )
 
     metrics = compute_classification_metrics(y_te, te_pred, class_names)
-    print(f"\n[TEST] Accuracy = {metrics['accuracy']*100:.2f}% | Macro-F1 = {metrics['macro_f1']*100:.2f}% | Tiempo = {dt_train:.2f} s")
+    print(
+        f"\n[TEST] Accuracy = {metrics['accuracy']*100:.2f}% | Macro-F1 = {metrics['macro_f1']*100:.2f}% | "
+        f"MAE = {metrics['mae_steps']:.4f} | Acc±1 = {metrics['acc_within_1']*100:.2f}% | "
+        f"QWK = {metrics['qwk']:.4f} | Tiempo = {dt_train:.2f} s"
+    )
+    if coral_thresholds is not None:
+        print(f"[CORAL] Umbrales aprendidos (t_1..t_{n_classes-1}): {[round(t, 4) for t in coral_thresholds]}")
 
     # Auditoria de Shortcut Learning por resistencia de contacto R_sp
     r_sp_te = ds["meta"]["R_sp"][idx_te]
@@ -508,6 +603,8 @@ def train_and_evaluate(
             "feature_mode": feature_mode,
             "cal_mode": cal_mode,
             "r_contact_nom_ohm": r_contact_nom_ohm,
+            "loss_mode": loss_mode,
+            "coral_thresholds": coral_thresholds,
             "feature_names": feat_names,
             "hidden_dim": hidden_dim,
             "scaler_mean": sc_mean,
@@ -522,6 +619,8 @@ def train_and_evaluate(
         "dataset": npz_path.name,
         "cal_mode": cal_mode,
         "r_contact_nom_ohm": r_contact_nom_ohm,
+        "loss_mode": loss_mode,
+        "coral_thresholds": coral_thresholds,
         "device": str(device),
         "n_params": n_params,
         "feature_mode": feature_mode,
@@ -553,8 +652,9 @@ def train_and_evaluate(
     ax_r = ax.twinx()
     ax_r.plot(ep_axis, history["val_acc"], "--", label="Val acc", lw=1.5, color="#0f766e")
     ax_r.set_ylabel("Val Accuracy", color="#0f766e")
-    ax.set_title("A. Convergencia BiSweep-GRU (8+8 unidades)", fontsize=10.5, fontweight="bold")
-    ax.set_xlabel("Epoca"); ax.set_ylabel("Cross-Entropy Loss"); ax.grid(True, alpha=0.3)
+    loss_label = "CORAL Ordinal BCE Loss" if loss_mode == "coral" else "Cross-Entropy Loss"
+    ax.set_title(f"A. Convergencia BiSweep-GRU [{loss_mode.upper()}] (8+8 uds)", fontsize=10.5, fontweight="bold")
+    ax.set_xlabel("Epoca"); ax.set_ylabel(loss_label); ax.grid(True, alpha=0.3)
     ax.legend(loc="upper right")
 
     # Panel B: Matriz de confusion
@@ -596,7 +696,7 @@ def train_and_evaluate(
     ax.set_xlabel("Frecuencia (kHz)"); ax.set_ylabel("Peso relativo (%)")
     ax.grid(True, which="both", ls="--", alpha=0.3); ax.legend(fontsize=8.5)
 
-    fig.suptitle(f"BiSweep-GRU + Explicabilidad Espectral — {npz_path.name}", fontsize=12, fontweight="bold")
+    fig.suptitle(f"BiSweep-GRU [{loss_mode.upper()}] + Explicabilidad Espectral — {npz_path.name}", fontsize=12, fontweight="bold")
     fig.tight_layout(rect=[0, 0, 1, 0.96])
     fig_path = out_dir / "fig_bisweep_gru_resultados_y_shap.png"
     fig.savefig(fig_path, dpi=200)
@@ -613,6 +713,7 @@ def main():
     parser.add_argument("--features", choices=["mag_phase", "mag_phase_re_im", "raw_mag_phase"], default="mag_phase_re_im")
     parser.add_argument("--cal-mode", choices=["none", "afe_only", "afe_plus_rc_nom"], default="none")
     parser.add_argument("--r-contact-nom", type=float, default=7000.0)
+    parser.add_argument("--loss-mode", choices=["ce", "coral"], default="ce", help="ce=Softmax estandar, coral=Ordinal CORAL")
     parser.add_argument("--hidden-dim", type=int, default=8)
     parser.add_argument("--epochs", type=int, default=120)
     parser.add_argument("--batch-size", type=int, default=64)
@@ -621,7 +722,7 @@ def main():
     parser.add_argument("--seed", type=int, default=42)
     args = parser.parse_args()
     train_and_evaluate(
-        args.npz, args.out_dir, args.features, args.cal_mode, args.r_contact_nom,
+        args.npz, args.out_dir, args.features, args.cal_mode, args.r_contact_nom, args.loss_mode,
         args.hidden_dim, args.epochs, args.batch_size, args.lr, args.patience, args.seed,
     )
 

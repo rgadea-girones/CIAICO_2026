@@ -145,6 +145,8 @@ def run_bisweep_gru_fixed_point(
     frac_bits: int = 8,
     lut_entries: int = 512,
     lut_xmax: float = 8.0,
+    loss_mode: str = "ce",
+    coral_thresholds: list[float] | np.ndarray | None = None,
 ) -> dict[str, Any]:
     """
     Ejecuta inferencia bit-accurate completa de BiSweep-GRU en Q(16-f).f + LUTs.
@@ -206,22 +208,42 @@ def run_bisweep_gru_fixed_point(
     h_bwd_q = run_gru_branch(X_q[:, ::-1, :], "backward_gru")
     emb_q = np.concatenate([h_fwd_q, h_bwd_q], axis=1)  # [N, 16]
 
-    # Cabeza clasificadora: Linear(16,16) + tanh + Linear(16,K)
+    # Cabeza clasificadora: Linear(16,16) + tanh + {Softmax Linear(16,K) | CORAL Linear(16,1) + K-1 comparadores}
     W_fc_q = float_to_q(state_dict["head_fc.weight"].cpu().numpy(), frac_bits)
     b_fc_q = float_to_q(state_dict["head_fc.bias"].cpu().numpy(), frac_bits)
     W_cl_q = float_to_q(state_dict["classifier.weight"].cpu().numpy(), frac_bits)
-    b_cl_q = float_to_q(state_dict["classifier.bias"].cpu().numpy(), frac_bits)
 
     fc_pre_q = q_matvec_add(W_fc_q, emb_q, b_fc_q, frac_bits, ovf)
     max_abs_internal[0] = max(max_abs_internal[0], float(np.max(np.abs(fc_pre_q))) / float(one_q))
     fc_act_q = tanh_lut(fc_pre_q)
-    logits_q = q_matvec_add(W_cl_q, fc_act_q, b_cl_q, frac_bits, ovf)
-    max_abs_internal[0] = max(max_abs_internal[0], float(np.max(np.abs(logits_q))) / float(one_q))
+
+    score_q = None
+    thresh_q = None
+    if loss_mode == "coral":
+        if coral_thresholds is None:
+            raise ValueError("coral_thresholds es obligatorio cuando loss_mode == 'coral'")
+        # En FPGA: 1 solo producto escalar g_q88 y K-1 comparadores contra umbrales ordenados
+        score_q = q_matvec_add(W_cl_q, fc_act_q, np.zeros(1, dtype=np.int64), frac_bits, ovf)  # [N, 1]
+        thresh_q = float_to_q(np.asarray(coral_thresholds, dtype=np.float64), frac_bits)        # [K-1]
+        logits_q = sat16(score_q - thresh_q[None, :], ovf)                                      # [N, K-1]
+        preds = (score_q > thresh_q[None, :]).sum(axis=1)
+        max_abs_internal[0] = max(
+            max_abs_internal[0],
+            float(np.max(np.abs(score_q))) / float(one_q),
+            float(np.max(np.abs(logits_q))) / float(one_q),
+        )
+    else:
+        b_cl_q = float_to_q(state_dict["classifier.bias"].cpu().numpy(), frac_bits)
+        logits_q = q_matvec_add(W_cl_q, fc_act_q, b_cl_q, frac_bits, ovf)
+        preds = logits_q.argmax(axis=1)
+        max_abs_internal[0] = max(max_abs_internal[0], float(np.max(np.abs(logits_q))) / float(one_q))
 
     return {
         "logits_q": logits_q,
         "logits_f": q_to_float(logits_q, frac_bits),
-        "preds": logits_q.argmax(axis=1),
+        "preds": preds,
+        "score_q": score_q,
+        "thresh_q": thresh_q,
         "emb_q": emb_q,
         "overflows": ovf[0],
         "max_abs_val": max_abs_internal[0],
@@ -243,23 +265,29 @@ def export_hls_and_sv_headers(
     lut_xmax: float,
     out_dir: Path,
     tag: str,
+    loss_mode: str = "ce",
+    coral_thresholds: list[float] | np.ndarray | None = None,
 ) -> tuple[Path, Path]:
     fmt_name = f"Q{16 - frac_bits}.{frac_bits}"
     sig_lut = FixedPointActivationLUT("sigmoid", frac_bits, lut_entries, lut_xmax)
     tanh_lut = FixedPointActivationLUT("tanh", frac_bits, lut_entries, lut_xmax)
+    is_coral = 1 if loss_mode == "coral" else 0
+    n_logits = (len(class_names) - 1) if is_coral else len(class_names)
 
     # --- A) Cabecera C / Vitis HLS (.h) ---
     c_lines = [
         f"// Auto-generado por verificar_cuantizacion_q88_bisweep_gru.py ({tag})",
         f"// Formato punto fijo: {fmt_name} (int16_t, escala = 1 << {frac_bits} = {1 << frac_bits})",
-        f"// Clases ({len(class_names)}): {', '.join(class_names)}",
+        f"// Modo de cabeza: {loss_mode.upper()} | Clases ({len(class_names)}): {', '.join(class_names)}",
         "#pragma once",
         "#include <stdint.h>",
         "",
-        f"#define BISWEEP_FRAC_BITS {frac_bits}",
-        f"#define BISWEEP_ONE_Q     {1 << frac_bits}",
-        f"#define BISWEEP_N_CLASSES {len(class_names)}",
-        f"#define BISWEEP_LUT_SIZE  {lut_entries}",
+        f"#define BISWEEP_FRAC_BITS  {frac_bits}",
+        f"#define BISWEEP_ONE_Q      {1 << frac_bits}",
+        f"#define BISWEEP_N_CLASSES  {len(class_names)}",
+        f"#define BISWEEP_IS_CORAL   {is_coral}",
+        f"#define BISWEEP_N_LOGITS   {n_logits}",
+        f"#define BISWEEP_LUT_SIZE   {lut_entries}",
         f"#define BISWEEP_LUT_XMAX_Q {sig_lut.x_max_q}",
         "",
     ]
@@ -272,8 +300,13 @@ def export_hls_and_sv_headers(
     fmt_c_array("SCALER_MEAN_Q", float_to_q(scaler_mean, frac_bits))
     fmt_c_array("SCALER_INV_STD_Q", float_to_q(1.0 / np.maximum(scaler_std, 1e-6), frac_bits))
     for k, v in state_dict.items():
+        if is_coral and k in ("coral_t0", "coral_deltas"):
+            continue
         cname = k.replace(".", "_").upper() + "_Q"
         fmt_c_array(cname, float_to_q(v.detach().cpu().numpy(), frac_bits))
+    if is_coral and coral_thresholds is not None:
+        c_lines.append("// CORAL en FPGA: 1 producto escalar g_q = CLASSIFIER_WEIGHT_Q . fc_act; pred = sum(g_q > CORAL_THRESHOLDS_Q[k])")
+        fmt_c_array("CORAL_THRESHOLDS_Q", float_to_q(np.asarray(coral_thresholds, dtype=np.float64), frac_bits))
     fmt_c_array("SIGMOID_LUT_Q", sig_lut.table_q)
     fmt_c_array("TANH_LUT_Q", tanh_lut.table_q)
 
@@ -283,18 +316,26 @@ def export_hls_and_sv_headers(
     # --- B) Cabecera SystemVerilog (.svh) ---
     sv_lines = [
         f"// Auto-generado por verificar_cuantizacion_q88_bisweep_gru.py ({tag})",
-        f"// Formato punto fijo: {fmt_name} (signed 16 bits, frac_bits={frac_bits})",
+        f"// Formato punto fijo: {fmt_name} (signed 16 bits, frac_bits={frac_bits}) | Modo: {loss_mode.upper()}",
         f"localparam int BISWEEP_FRAC_BITS  = {frac_bits};",
         f"localparam int BISWEEP_N_CLASSES  = {len(class_names)};",
+        f"localparam int BISWEEP_IS_CORAL   = {is_coral};",
+        f"localparam int BISWEEP_N_LOGITS   = {n_logits};",
         f"localparam int BISWEEP_LUT_SIZE   = {lut_entries};",
         f"localparam signed [15:0] BISWEEP_LUT_XMAX_Q = 16'sd{sig_lut.x_max_q};",
         "",
     ]
     for k, v in state_dict.items():
+        if is_coral and k in ("coral_t0", "coral_deltas"):
+            continue
         sv_name = k.replace(".", "_").upper() + "_Q"
         flat = float_to_q(v.detach().cpu().numpy(), frac_bits).ravel()
         vals = ", ".join(f"{'-' if int(x) < 0 else ''}16'sd{abs(int(x))}" for x in flat)
         sv_lines.append(f"localparam signed [15:0] {sv_name} [0:{len(flat)-1}] = '{{ {vals} }};")
+    if is_coral and coral_thresholds is not None:
+        flat_t = float_to_q(np.asarray(coral_thresholds, dtype=np.float64), frac_bits).ravel()
+        vals_t = ", ".join(f"{'-' if int(x) < 0 else ''}16'sd{abs(int(x))}" for x in flat_t)
+        sv_lines.append(f"localparam signed [15:0] CORAL_THRESHOLDS_Q [0:{len(flat_t)-1}] = '{{ {vals_t} }};")
 
     sv_path = out_dir / f"bisweep_gru_{fmt_name.replace('.', '')}_{tag}.svh"
     sv_path.write_text("\n".join(sv_lines) + "\n", encoding="utf-8")
@@ -322,6 +363,8 @@ def verify_model_quantization(
 
     cal_mode = ckpt.get("cal_mode", "none")
     r_contact_nom = float(ckpt.get("r_contact_nom_ohm", 7000.0))
+    loss_mode = ckpt.get("loss_mode", "ce")
+    coral_thresholds = ckpt.get("coral_thresholds", None)
 
     # Reconstruir exactamente el mismo conjunto de test (seed=42)
     ds = load_drt_npz(npz_path, feature_mode=feature_mode, cal_mode=cal_mode, r_contact_nom_ohm=r_contact_nom)
@@ -331,12 +374,16 @@ def verify_model_quantization(
     X_te_scaled = ((X_te_raw - sc_mean[None, None, :]) / np.maximum(sc_std[None, None, :], 1e-6)).astype(np.float32)
 
     # Referencia exacta PyTorch float32
-    model = build_torch_bisweep_gru(X_te_raw.shape[-1], len(class_names), hidden_dim=hidden_dim)
+    model = build_torch_bisweep_gru(
+        X_te_raw.shape[-1], len(class_names), hidden_dim=hidden_dim, loss_mode=loss_mode
+    )
     model.load_state_dict(state_dict)
     model.eval()
+    if loss_mode == "coral" and coral_thresholds is None:
+        coral_thresholds = model.get_coral_thresholds().detach().cpu().numpy().tolist()
     with torch.no_grad():
         logits_f32 = model(torch.tensor(X_te_scaled)).numpy()
-    preds_f32 = logits_f32.argmax(axis=1)
+    preds_f32 = (logits_f32 > 0.0).sum(axis=1) if loss_mode == "coral" else logits_f32.argmax(axis=1)
     met_f32 = compute_classification_metrics(y_te, preds_f32, class_names)
 
     # Barrido de configuraciones 16 bits con signo (Q8.8, Q6.10, Q4.12) y tamanos de LUT
@@ -349,8 +396,11 @@ def verify_model_quantization(
     ]
 
     print("=" * 82)
-    print(f"VERIFICACION BIT-ACCURATE PUNTO FIJO — Escenario: {tag} (N_test = {len(y_te)})")
-    print(f"Referencia PyTorch float32: Acc = {met_f32['accuracy']*100:.2f}% | Macro-F1 = {met_f32['macro_f1']*100:.2f}%")
+    print(f"VERIFICACION BIT-ACCURATE PUNTO FIJO [{loss_mode.upper()}] — Escenario: {tag} (N_test = {len(y_te)})")
+    print(
+        f"Referencia PyTorch float32: Acc = {met_f32['accuracy']*100:.2f}% | "
+        f"Macro-F1 = {met_f32['macro_f1']*100:.2f}% | MAE = {met_f32['mae_steps']:.4f} | QWK = {met_f32['qwk']:.4f}"
+    )
     print("=" * 82)
 
     results_table = []
@@ -361,6 +411,8 @@ def verify_model_quantization(
             frac_bits=cfg["frac_bits"],
             lut_entries=cfg["lut_entries"],
             lut_xmax=cfg["lut_xmax"],
+            loss_mode=loss_mode,
+            coral_thresholds=coral_thresholds,
         )
         met_q = compute_classification_metrics(y_te, run["preds"], class_names)
         agree_pct = float(np.mean(run["preds"] == preds_f32) * 100.0)
@@ -376,6 +428,9 @@ def verify_model_quantization(
             "accuracy_pct": round(met_q["accuracy"] * 100.0, 2),
             "delta_acc_vs_f32_pct": round(delta_acc, 2),
             "macro_f1_pct": round(met_q["macro_f1"] * 100.0, 2),
+            "mae_steps": met_q["mae_steps"],
+            "acc_within_1_pct": round(met_q["acc_within_1"] * 100.0, 2),
+            "qwk": met_q["qwk"],
             "agreement_vs_f32_pct": round(agree_pct, 2),
             "logit_mae": round(logit_mae, 4),
             "logit_max_err": round(logit_max, 4),
@@ -393,22 +448,26 @@ def verify_model_quantization(
         if cfg["name"] == "Q8.8_LUT512":
             q88_ref_run = run
 
-    # Exportar cabeceras C/HLS + SystemVerilog para Q8.8 (LUT 512) y Q6.10 (si Q8.8 tuviera algun fallo)
+    # Exportar cabeceras C/HLS + SystemVerilog para Q8.8 (LUT 512)
     h_q88, sv_q88 = export_hls_and_sv_headers(
         state_dict, sc_mean, sc_std, class_names,
         frac_bits=8, lut_entries=512, lut_xmax=8.0, out_dir=out_dir, tag=tag,
+        loss_mode=loss_mode, coral_thresholds=coral_thresholds,
     )
     # Exportar 20 Golden Test Vectors en Q8.8 para simulacion RTL/QuestaSim/Vivado
     n_gv = min(20, len(y_te))
-    np.savez_compressed(
-        out_dir / f"golden_test_vectors_q88_{tag}.npz",
-        X_in_q88=float_to_q(X_te_scaled[:n_gv], 8).astype(np.int16),
-        emb_q88=q88_ref_run["emb_q"][:n_gv].astype(np.int16),
-        logits_q88=q88_ref_run["logits_q"][:n_gv].astype(np.int16),
-        logits_f32=logits_f32[:n_gv].astype(np.float32),
-        pred_q88=q88_ref_run["preds"][:n_gv].astype(np.int64),
-        y_true=y_te[:n_gv].astype(np.int64),
-    )
+    gv_payload = {
+        "X_in_q88": float_to_q(X_te_scaled[:n_gv], 8).astype(np.int16),
+        "emb_q88": q88_ref_run["emb_q"][:n_gv].astype(np.int16),
+        "logits_q88": q88_ref_run["logits_q"][:n_gv].astype(np.int16),
+        "logits_f32": logits_f32[:n_gv].astype(np.float32),
+        "pred_q88": q88_ref_run["preds"][:n_gv].astype(np.int64),
+        "y_true": y_te[:n_gv].astype(np.int64),
+    }
+    if loss_mode == "coral" and q88_ref_run["score_q"] is not None:
+        gv_payload["score_q88"] = q88_ref_run["score_q"][:n_gv].astype(np.int16)
+        gv_payload["coral_thresholds_q88"] = q88_ref_run["thresh_q"].astype(np.int16)
+    np.savez_compressed(out_dir / f"golden_test_vectors_q88_{tag}.npz", **gv_payload)
 
     # Grafica comparativa 1x3: Accuracy vs formato, Dispersion logits float32 vs Q8.8, Matriz confusion Q8.8
     fig, axes = plt.subplots(1, 3, figsize=(15.0, 4.6), dpi=200)
@@ -461,6 +520,8 @@ def verify_model_quantization(
 
     summary = {
         "tag": tag,
+        "loss_mode": loss_mode,
+        "coral_thresholds": coral_thresholds,
         "checkpoint": str(ckpt_path),
         "dataset": str(npz_path),
         "float32_ref": met_f32,

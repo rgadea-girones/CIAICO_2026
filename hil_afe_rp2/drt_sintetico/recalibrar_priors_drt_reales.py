@@ -225,9 +225,10 @@ def load_sweeps_from_4p_csv_dir(
     for fpath in sorted(csv_dir.rglob("*.csv")):
         df = pd.read_csv(fpath)
         cols = {_norm_col(c): c for c in df.columns}
-        if not {"f_hz", "z_re", "z_im", "cycle_class"}.issubset(cols.keys()):
+        c_cls = next((cols[k] for k in ("cycle_class", "yake_grade", "grade", "class", "clase", "label") if k in cols), None)
+        if c_cls is None or not {"f_hz", "z_re", "z_im"}.issubset(cols.keys()):
             continue
-        c_f, c_re, c_im, c_cls = cols["f_hz"], cols["z_re"], cols["z_im"], cols["cycle_class"]
+        c_f, c_re, c_im = cols["f_hz"], cols["z_re"], cols["z_im"]
         c_sid = cols.get("sample_id")
         c_q = cols.get("quadrant_rep")
 

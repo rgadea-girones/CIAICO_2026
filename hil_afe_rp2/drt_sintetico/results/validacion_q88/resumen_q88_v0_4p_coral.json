@@ -1,0 +1,231 @@
+{
+  "tag": "v0_4p_coral",
+  "loss_mode": "coral",
+  "coral_thresholds": [
+    -0.6953385472297668,
+    2.605987548828125
+  ],
+  "checkpoint": "hil_afe_rp2\\drt_sintetico\\results\\train_v0_4p_coral\\bisweep_gru_best.pt",
+  "dataset": "hil_afe_rp2\\drt_sintetico\\results\\v0_4p\\dataset_drt_c0_c1_c2_3000m_100f.npz",
+  "float32_ref": {
+    "accuracy": 0.9933,
+    "macro_f1": 0.9933,
+    "mae_steps": 0.0067,
+    "acc_within_1": 1.0,
+    "qwk": 0.995,
+    "confusion_matrix": [
+      [
+        200,
+        0,
+        0
+      ],
+      [
+        0,
+        200,
+        0
+      ],
+      [
+        0,
+        4,
+        196
+      ]
+    ],
+    "per_class": {
+      "C0": {
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0,
+        "support": 200
+      },
+      "C1": {
+        "precision": 0.9804,
+        "recall": 1.0,
+        "f1": 0.9901,
+        "support": 200
+      },
+      "C2": {
+        "precision": 1.0,
+        "recall": 0.98,
+        "f1": 0.9899,
+        "support": 200
+      }
+    }
+  },
+  "fixed_point_sweep": [
+    {
+      "config": "Q8.8_LUT256",
+      "format": "Q8.8",
+      "lut_entries": 256,
+      "accuracy_pct": 99.33,
+      "delta_acc_vs_f32_pct": 0.0,
+      "macro_f1_pct": 99.33,
+      "mae_steps": 0.0067,
+      "acc_within_1_pct": 100.0,
+      "qwk": 0.995,
+      "agreement_vs_f32_pct": 99.67,
+      "logit_mae": 0.0833,
+      "logit_max_err": 2.0452,
+      "max_abs_internal": 11.926,
+      "format_limit": 128.0,
+      "overflows": 0,
+      "confusion_matrix": [
+        [
+          200,
+          0,
+          0
+        ],
+        [
+          0,
+          200,
+          0
+        ],
+        [
+          0,
+          4,
+          196
+        ]
+      ]
+    },
+    {
+      "config": "Q8.8_LUT512",
+      "format": "Q8.8",
+      "lut_entries": 512,
+      "accuracy_pct": 99.17,
+      "delta_acc_vs_f32_pct": -0.16,
+      "macro_f1_pct": 99.17,
+      "mae_steps": 0.0083,
+      "acc_within_1_pct": 100.0,
+      "qwk": 0.9937,
+      "agreement_vs_f32_pct": 99.83,
+      "logit_mae": 0.0795,
+      "logit_max_err": 1.7369,
+      "max_abs_internal": 11.906,
+      "format_limit": 128.0,
+      "overflows": 0,
+      "confusion_matrix": [
+        [
+          200,
+          0,
+          0
+        ],
+        [
+          0,
+          200,
+          0
+        ],
+        [
+          0,
+          5,
+          195
+        ]
+      ]
+    },
+    {
+      "config": "Q8.8_LUT1024",
+      "format": "Q8.8",
+      "lut_entries": 1024,
+      "accuracy_pct": 99.17,
+      "delta_acc_vs_f32_pct": -0.16,
+      "macro_f1_pct": 99.17,
+      "mae_steps": 0.0083,
+      "acc_within_1_pct": 100.0,
+      "qwk": 0.9937,
+      "agreement_vs_f32_pct": 99.83,
+      "logit_mae": 0.0745,
+      "logit_max_err": 1.9908,
+      "max_abs_internal": 11.902,
+      "format_limit": 128.0,
+      "overflows": 0,
+      "confusion_matrix": [
+        [
+          200,
+          0,
+          0
+        ],
+        [
+          0,
+          200,
+          0
+        ],
+        [
+          0,
+          5,
+          195
+        ]
+      ]
+    },
+    {
+      "config": "Q6.10_LUT512",
+      "format": "Q6.10",
+      "lut_entries": 512,
+      "accuracy_pct": 99.33,
+      "delta_acc_vs_f32_pct": 0.0,
+      "macro_f1_pct": 99.33,
+      "mae_steps": 0.0067,
+      "acc_within_1_pct": 100.0,
+      "qwk": 0.995,
+      "agreement_vs_f32_pct": 100.0,
+      "logit_mae": 0.0237,
+      "logit_max_err": 0.2807,
+      "max_abs_internal": 11.887,
+      "format_limit": 32.0,
+      "overflows": 0,
+      "confusion_matrix": [
+        [
+          200,
+          0,
+          0
+        ],
+        [
+          0,
+          200,
+          0
+        ],
+        [
+          0,
+          4,
+          196
+        ]
+      ]
+    },
+    {
+      "config": "Q4.12_LUT512",
+      "format": "Q4.12",
+      "lut_entries": 512,
+      "accuracy_pct": 99.33,
+      "delta_acc_vs_f32_pct": 0.0,
+      "macro_f1_pct": 99.33,
+      "mae_steps": 0.0067,
+      "acc_within_1_pct": 100.0,
+      "qwk": 0.995,
+      "agreement_vs_f32_pct": 100.0,
+      "logit_mae": 1.1825,
+      "logit_max_err": 3.8904,
+      "max_abs_internal": 8.0,
+      "format_limit": 8.0,
+      "overflows": 2556,
+      "confusion_matrix": [
+        [
+          200,
+          0,
+          0
+        ],
+        [
+          0,
+          200,
+          0
+        ],
+        [
+          0,
+          4,
+          196
+        ]
+      ]
+    }
+  ],
+  "exported_headers": {
+    "c_hls": "hil_afe_rp2\\drt_sintetico\\results\\validacion_q88\\bisweep_gru_Q88_v0_4p_coral.h",
+    "svh_rtl": "hil_afe_rp2\\drt_sintetico\\results\\validacion_q88\\bisweep_gru_Q88_v0_4p_coral.svh"
+  },
+  "figure": "hil_afe_rp2\\drt_sintetico\\results\\validacion_q88\\fig_validacion_q88_v0_4p_coral.png"
+}

@@ -1,0 +1,89 @@
+{
+  "dataset": "dataset_drt_c0_c1_c2_3000m_100f.npz",
+  "cal_mode": "none",
+  "r_contact_nom_ohm": 7000.0,
+  "loss_mode": "coral",
+  "coral_thresholds": [
+    -0.6953385472297668,
+    2.605987548828125
+  ],
+  "device": "cpu",
+  "n_params": 962,
+  "feature_mode": "mag_phase_re_im",
+  "feature_names": [
+    "log10(|Z|)",
+    "Fase (deg)",
+    "cos(phi)",
+    "sin(phi)"
+  ],
+  "class_names": [
+    "C0",
+    "C1",
+    "C2"
+  ],
+  "epochs_run": 120,
+  "train_time_s": 84.518,
+  "test_metrics": {
+    "accuracy": 0.9933,
+    "macro_f1": 0.9933,
+    "mae_steps": 0.0067,
+    "acc_within_1": 1.0,
+    "qwk": 0.995,
+    "confusion_matrix": [
+      [
+        200,
+        0,
+        0
+      ],
+      [
+        0,
+        200,
+        0
+      ],
+      [
+        0,
+        4,
+        196
+      ]
+    ],
+    "per_class": {
+      "C0": {
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0,
+        "support": 200
+      },
+      "C1": {
+        "precision": 0.9804,
+        "recall": 1.0,
+        "f1": 0.9901,
+        "support": 200
+      },
+      "C2": {
+        "precision": 1.0,
+        "recall": 0.98,
+        "f1": 0.9899,
+        "support": 200
+      }
+    }
+  },
+  "contact_shortcut_audit": {
+    "R_sp_q25_ohm": 2408.7,
+    "R_sp_q75_ohm": 17379.5,
+    "acc_low_contact": 0.9933,
+    "acc_high_contact": 0.9933,
+    "delta_acc_high_minus_low": 0.0
+  },
+  "spectral_explainability": {
+    "method": "Integrated Gradients (PyTorch)",
+    "importance_sub_100kHz_pct": 68.91,
+    "importance_above_100kHz_pct": 31.09,
+    "top5_freqs_kHz": [
+      1000.0,
+      932.6,
+      869.75,
+      811.13,
+      1.0
+    ]
+  }
+}
