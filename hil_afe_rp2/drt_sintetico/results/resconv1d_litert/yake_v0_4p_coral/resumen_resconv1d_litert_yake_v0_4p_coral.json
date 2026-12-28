@@ -1,0 +1,168 @@
+{
+  "tag": "yake_v0_4p_coral",
+  "dataset": "c:\\Users\\rgadea\\Documents\\Proyecto_CIAICO\\hil_afe_rp2\\drt_sintetico\\results\\yake_v0_4p\\dataset_drt_yake_5niveles_5000m_100f.npz",
+  "loss_mode": "coral",
+  "coral_thresholds": [
+    -1.6199421882629395,
+    0.36250221729278564,
+    2.5136399269104004,
+    4.771212577819824
+  ],
+  "ch": 16,
+  "n_params": 7444,
+  "weights_fp32_kb": 29.08,
+  "cal_mode": "none",
+  "fmax_khz": null,
+  "noise_aug_pct": 0.0,
+  "epochs_run": 95,
+  "train_time_s": 46.69,
+  "bn_fusion_max_abs_err": 1.33514404296875e-05,
+  "bn_fusion_agreement_pct": 100.0,
+  "severe_extreme_errors": 0,
+  "collapsed_2class": {
+    "acc_pct": 99.1,
+    "sens_con_yake_pct": 99.17,
+    "esp_sin_yake_pct": 99.0
+  },
+  "test_metrics": {
+    "accuracy": 0.953,
+    "macro_f1": 0.953,
+    "mae_steps": 0.047,
+    "acc_within_1": 1.0,
+    "qwk": 0.9883,
+    "confusion_matrix": [
+      [
+        196,
+        4,
+        0,
+        0,
+        0
+      ],
+      [
+        4,
+        192,
+        4,
+        0,
+        0
+      ],
+      [
+        0,
+        5,
+        189,
+        6,
+        0
+      ],
+      [
+        0,
+        0,
+        6,
+        185,
+        9
+      ],
+      [
+        0,
+        0,
+        0,
+        9,
+        191
+      ]
+    ],
+    "per_class": {
+      "A": {
+        "precision": 0.98,
+        "recall": 0.98,
+        "f1": 0.98,
+        "support": 200
+      },
+      "B+": {
+        "precision": 0.9552,
+        "recall": 0.96,
+        "f1": 0.9576,
+        "support": 200
+      },
+      "B": {
+        "precision": 0.9497,
+        "recall": 0.945,
+        "f1": 0.9474,
+        "support": 200
+      },
+      "B-": {
+        "precision": 0.925,
+        "recall": 0.925,
+        "f1": 0.925,
+        "support": 200
+      },
+      "C": {
+        "precision": 0.955,
+        "recall": 0.955,
+        "f1": 0.955,
+        "support": 200
+      }
+    }
+  },
+  "stress_test": {
+    "R_sp_q25_ohm": 2581.0,
+    "R_sp_q75_ohm": 17735.0,
+    "noise_stress_curve": [
+      {
+        "extra_noise_pct": 0.0,
+        "acc_pct": 95.3,
+        "macro_f1_pct": 95.3,
+        "qwk": 0.9883,
+        "acc_q1_low_rsp_pct": 93.6,
+        "acc_q4_high_rsp_pct": 95.2,
+        "delta_rsp_pct": 1.6
+      },
+      {
+        "extra_noise_pct": 0.5,
+        "acc_pct": 95.4,
+        "macro_f1_pct": 95.4,
+        "qwk": 0.9885,
+        "acc_q1_low_rsp_pct": 94.0,
+        "acc_q4_high_rsp_pct": 95.2,
+        "delta_rsp_pct": 1.2
+      },
+      {
+        "extra_noise_pct": 1.0,
+        "acc_pct": 95.0,
+        "macro_f1_pct": 95.0,
+        "qwk": 0.9875,
+        "acc_q1_low_rsp_pct": 93.2,
+        "acc_q4_high_rsp_pct": 95.2,
+        "delta_rsp_pct": 2.0
+      },
+      {
+        "extra_noise_pct": 2.0,
+        "acc_pct": 94.6,
+        "macro_f1_pct": 94.61,
+        "qwk": 0.9864,
+        "acc_q1_low_rsp_pct": 93.2,
+        "acc_q4_high_rsp_pct": 94.8,
+        "delta_rsp_pct": 1.6
+      },
+      {
+        "extra_noise_pct": 3.0,
+        "acc_pct": 93.3,
+        "macro_f1_pct": 93.31,
+        "qwk": 0.983,
+        "acc_q1_low_rsp_pct": 94.0,
+        "acc_q4_high_rsp_pct": 94.0,
+        "delta_rsp_pct": 0.0
+      },
+      {
+        "extra_noise_pct": 5.0,
+        "acc_pct": 78.6,
+        "macro_f1_pct": 78.4,
+        "qwk": 0.9434,
+        "acc_q1_low_rsp_pct": 82.8,
+        "acc_q4_high_rsp_pct": 74.8,
+        "delta_rsp_pct": -8.0
+      }
+    ]
+  },
+  "exports": {
+    "fused_npz": "c:\\Users\\rgadea\\Documents\\Proyecto_CIAICO\\hil_afe_rp2\\drt_sintetico\\results\\resconv1d_litert\\yake_v0_4p_coral\\resconv1d_fused_weights_yake_v0_4p_coral.npz",
+    "arm_c_header": "c:\\Users\\rgadea\\Documents\\Proyecto_CIAICO\\hil_afe_rp2\\drt_sintetico\\results\\resconv1d_litert\\yake_v0_4p_coral\\resconv1d_arm_fp32_yake_v0_4p_coral.h",
+    "figure": "c:\\Users\\rgadea\\Documents\\Proyecto_CIAICO\\hil_afe_rp2\\drt_sintetico\\results\\resconv1d_litert\\yake_v0_4p_coral\\fig_resconv1d_litert_yake_v0_4p_coral.png"
+  }
+}

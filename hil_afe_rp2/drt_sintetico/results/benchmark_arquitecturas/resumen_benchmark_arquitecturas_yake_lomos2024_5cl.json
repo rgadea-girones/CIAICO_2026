@@ -1,0 +1,813 @@
+{
+  "tag": "yake_lomos2024_5cl",
+  "dataset": "c:\\Users\\rgadea\\Documents\\Proyecto_CIAICO\\hil_afe_rp2\\drt_sintetico\\results\\yake_calibrado_lomos2024\\dataset_drt_yake_5niveles_5000m_100f.npz",
+  "class_names": [
+    "A",
+    "B+",
+    "B",
+    "B-",
+    "C"
+  ],
+  "bayes_oracle_true_drt": null,
+  "models": [
+    {
+      "name": "BiSweep-GRU (8+8) [Ref]",
+      "family": "Recurrente",
+      "fpga_note": "Ya sintetizada Q8.8 (30 ciclos/frec)",
+      "n_params": 1029,
+      "epochs_run": 90,
+      "train_time_s": 60.82,
+      "inf_ms_per_sample_cpu": 0.0241,
+      "val_acc_pct": 57.6,
+      "severe_extreme_errors": 24,
+      "collapsed_2class_acc_pct": 72.1,
+      "delta_acc_rsp_pct": -8.0,
+      "test_metrics": {
+        "accuracy": 0.571,
+        "macro_f1": 0.5616,
+        "mae_steps": 0.807,
+        "acc_within_1": 0.749,
+        "qwk": 0.5474,
+        "confusion_matrix": [
+          [
+            111,
+            39,
+            39,
+            2,
+            9
+          ],
+          [
+            53,
+            49,
+            49,
+            3,
+            46
+          ],
+          [
+            71,
+            14,
+            90,
+            14,
+            11
+          ],
+          [
+            0,
+            0,
+            6,
+            194,
+            0
+          ],
+          [
+            15,
+            31,
+            24,
+            3,
+            127
+          ]
+        ],
+        "per_class": {
+          "A": {
+            "precision": 0.444,
+            "recall": 0.555,
+            "f1": 0.4933,
+            "support": 200
+          },
+          "B+": {
+            "precision": 0.3684,
+            "recall": 0.245,
+            "f1": 0.2943,
+            "support": 200
+          },
+          "B": {
+            "precision": 0.4327,
+            "recall": 0.45,
+            "f1": 0.4412,
+            "support": 200
+          },
+          "B-": {
+            "precision": 0.8981,
+            "recall": 0.97,
+            "f1": 0.9327,
+            "support": 200
+          },
+          "C": {
+            "precision": 0.658,
+            "recall": 0.635,
+            "f1": 0.6463,
+            "support": 200
+          }
+        }
+      }
+    },
+    {
+      "name": "BiSweep-GRU (16+16)",
+      "family": "Recurrente",
+      "fpga_note": "4x MACs respecto a 8+8 (facil Q8.8)",
+      "n_params": 2725,
+      "epochs_run": 90,
+      "train_time_s": 70.55,
+      "inf_ms_per_sample_cpu": 0.0325,
+      "val_acc_pct": 62.4,
+      "severe_extreme_errors": 19,
+      "collapsed_2class_acc_pct": 74.1,
+      "delta_acc_rsp_pct": -8.0,
+      "test_metrics": {
+        "accuracy": 0.607,
+        "macro_f1": 0.5953,
+        "mae_steps": 0.752,
+        "acc_within_1": 0.761,
+        "qwk": 0.5772,
+        "confusion_matrix": [
+          [
+            114,
+            30,
+            46,
+            1,
+            9
+          ],
+          [
+            59,
+            49,
+            43,
+            1,
+            48
+          ],
+          [
+            58,
+            9,
+            108,
+            11,
+            14
+          ],
+          [
+            0,
+            1,
+            1,
+            198,
+            0
+          ],
+          [
+            10,
+            33,
+            18,
+            1,
+            138
+          ]
+        ],
+        "per_class": {
+          "A": {
+            "precision": 0.473,
+            "recall": 0.57,
+            "f1": 0.517,
+            "support": 200
+          },
+          "B+": {
+            "precision": 0.4016,
+            "recall": 0.245,
+            "f1": 0.3043,
+            "support": 200
+          },
+          "B": {
+            "precision": 0.5,
+            "recall": 0.54,
+            "f1": 0.5192,
+            "support": 200
+          },
+          "B-": {
+            "precision": 0.934,
+            "recall": 0.99,
+            "f1": 0.9612,
+            "support": 200
+          },
+          "C": {
+            "precision": 0.6603,
+            "recall": 0.69,
+            "f1": 0.6748,
+            "support": 200
+          }
+        }
+      }
+    },
+    {
+      "name": "BiSweep-LSTM (8+8)",
+      "family": "Recurrente",
+      "fpga_note": "+33% pesos y estado c_t extra vs GRU",
+      "n_params": 1253,
+      "epochs_run": 90,
+      "train_time_s": 22.1,
+      "inf_ms_per_sample_cpu": 0.0057,
+      "val_acc_pct": 57.3,
+      "severe_extreme_errors": 24,
+      "collapsed_2class_acc_pct": 68.7,
+      "delta_acc_rsp_pct": -8.0,
+      "test_metrics": {
+        "accuracy": 0.57,
+        "macro_f1": 0.5608,
+        "mae_steps": 0.833,
+        "acc_within_1": 0.737,
+        "qwk": 0.4932,
+        "confusion_matrix": [
+          [
+            84,
+            34,
+            75,
+            1,
+            6
+          ],
+          [
+            46,
+            50,
+            55,
+            2,
+            47
+          ],
+          [
+            51,
+            14,
+            116,
+            12,
+            7
+          ],
+          [
+            0,
+            0,
+            1,
+            199,
+            0
+          ],
+          [
+            18,
+            44,
+            12,
+            5,
+            121
+          ]
+        ],
+        "per_class": {
+          "A": {
+            "precision": 0.4221,
+            "recall": 0.42,
+            "f1": 0.4211,
+            "support": 200
+          },
+          "B+": {
+            "precision": 0.3521,
+            "recall": 0.25,
+            "f1": 0.2924,
+            "support": 200
+          },
+          "B": {
+            "precision": 0.4479,
+            "recall": 0.58,
+            "f1": 0.5054,
+            "support": 200
+          },
+          "B-": {
+            "precision": 0.9087,
+            "recall": 0.995,
+            "f1": 0.9499,
+            "support": 200
+          },
+          "C": {
+            "precision": 0.6685,
+            "recall": 0.605,
+            "f1": 0.6352,
+            "support": 200
+          }
+        }
+      }
+    },
+    {
+      "name": "TCN-1D Ligera (iso-p)",
+      "family": "Convolucional 1D",
+      "fpga_note": "FIR dilatado puro, SIN lazo h_{t-1}",
+      "n_params": 1641,
+      "epochs_run": 90,
+      "train_time_s": 18.54,
+      "inf_ms_per_sample_cpu": 0.0092,
+      "val_acc_pct": 61.8,
+      "severe_extreme_errors": 33,
+      "collapsed_2class_acc_pct": 73.2,
+      "delta_acc_rsp_pct": -6.0,
+      "test_metrics": {
+        "accuracy": 0.62,
+        "macro_f1": 0.6066,
+        "mae_steps": 0.749,
+        "acc_within_1": 0.766,
+        "qwk": 0.5327,
+        "confusion_matrix": [
+          [
+            87,
+            26,
+            69,
+            3,
+            15
+          ],
+          [
+            46,
+            55,
+            56,
+            1,
+            42
+          ],
+          [
+            34,
+            6,
+            140,
+            8,
+            12
+          ],
+          [
+            0,
+            0,
+            3,
+            197,
+            0
+          ],
+          [
+            18,
+            24,
+            16,
+            1,
+            141
+          ]
+        ],
+        "per_class": {
+          "A": {
+            "precision": 0.4703,
+            "recall": 0.435,
+            "f1": 0.4519,
+            "support": 200
+          },
+          "B+": {
+            "precision": 0.4955,
+            "recall": 0.275,
+            "f1": 0.3537,
+            "support": 200
+          },
+          "B": {
+            "precision": 0.493,
+            "recall": 0.7,
+            "f1": 0.5785,
+            "support": 200
+          },
+          "B-": {
+            "precision": 0.9381,
+            "recall": 0.985,
+            "f1": 0.961,
+            "support": 200
+          },
+          "C": {
+            "precision": 0.6714,
+            "recall": 0.705,
+            "f1": 0.6878,
+            "support": 200
+          }
+        }
+      }
+    },
+    {
+      "name": "ResConv1D Multi-Escala",
+      "family": "Convolucional 1D",
+      "fpga_note": "Conv1D residual HLS (mas BRAM/DSP)",
+      "n_params": 7509,
+      "epochs_run": 90,
+      "train_time_s": 41.88,
+      "inf_ms_per_sample_cpu": 0.0225,
+      "val_acc_pct": 66.7,
+      "severe_extreme_errors": 22,
+      "collapsed_2class_acc_pct": 75.1,
+      "delta_acc_rsp_pct": -4.8,
+      "test_metrics": {
+        "accuracy": 0.65,
+        "macro_f1": 0.6412,
+        "mae_steps": 0.65,
+        "acc_within_1": 0.8,
+        "qwk": 0.6151,
+        "confusion_matrix": [
+          [
+            102,
+            25,
+            63,
+            1,
+            9
+          ],
+          [
+            48,
+            60,
+            63,
+            0,
+            29
+          ],
+          [
+            37,
+            8,
+            145,
+            4,
+            6
+          ],
+          [
+            1,
+            0,
+            1,
+            198,
+            0
+          ],
+          [
+            13,
+            25,
+            16,
+            1,
+            145
+          ]
+        ],
+        "per_class": {
+          "A": {
+            "precision": 0.5075,
+            "recall": 0.51,
+            "f1": 0.5087,
+            "support": 200
+          },
+          "B+": {
+            "precision": 0.5085,
+            "recall": 0.3,
+            "f1": 0.3774,
+            "support": 200
+          },
+          "B": {
+            "precision": 0.5035,
+            "recall": 0.725,
+            "f1": 0.5943,
+            "support": 200
+          },
+          "B-": {
+            "precision": 0.9706,
+            "recall": 0.99,
+            "f1": 0.9802,
+            "support": 200
+          },
+          "C": {
+            "precision": 0.7672,
+            "recall": 0.725,
+            "f1": 0.7455,
+            "support": 200
+          }
+        }
+      }
+    },
+    {
+      "name": "Hibrida CNN+BiGRU",
+      "family": "Hibrida CNN+RNN",
+      "fpga_note": "Conv1D stride-2 (50 pasos) + GRU 8+8",
+      "n_params": 1689,
+      "epochs_run": 90,
+      "train_time_s": 37.41,
+      "inf_ms_per_sample_cpu": 0.0125,
+      "val_acc_pct": 61.5,
+      "severe_extreme_errors": 29,
+      "collapsed_2class_acc_pct": 73.5,
+      "delta_acc_rsp_pct": -5.2,
+      "test_metrics": {
+        "accuracy": 0.603,
+        "macro_f1": 0.5958,
+        "mae_steps": 0.778,
+        "acc_within_1": 0.756,
+        "qwk": 0.5387,
+        "confusion_matrix": [
+          [
+            99,
+            33,
+            51,
+            2,
+            15
+          ],
+          [
+            57,
+            60,
+            38,
+            1,
+            44
+          ],
+          [
+            54,
+            13,
+            113,
+            9,
+            11
+          ],
+          [
+            0,
+            0,
+            2,
+            198,
+            0
+          ],
+          [
+            14,
+            33,
+            19,
+            1,
+            133
+          ]
+        ],
+        "per_class": {
+          "A": {
+            "precision": 0.442,
+            "recall": 0.495,
+            "f1": 0.467,
+            "support": 200
+          },
+          "B+": {
+            "precision": 0.4317,
+            "recall": 0.3,
+            "f1": 0.354,
+            "support": 200
+          },
+          "B": {
+            "precision": 0.5067,
+            "recall": 0.565,
+            "f1": 0.5343,
+            "support": 200
+          },
+          "B-": {
+            "precision": 0.9384,
+            "recall": 0.99,
+            "f1": 0.9635,
+            "support": 200
+          },
+          "C": {
+            "precision": 0.6552,
+            "recall": 0.665,
+            "f1": 0.66,
+            "support": 200
+          }
+        }
+      }
+    },
+    {
+      "name": "ResMLP Espectral",
+      "family": "MLP Global",
+      "fpga_note": "100% compatible ANN-PE (sin recurrencia)",
+      "n_params": 5701,
+      "epochs_run": 90,
+      "train_time_s": 5.38,
+      "inf_ms_per_sample_cpu": 0.0012,
+      "val_acc_pct": 62.7,
+      "severe_extreme_errors": 14,
+      "collapsed_2class_acc_pct": 76.1,
+      "delta_acc_rsp_pct": 2.0,
+      "test_metrics": {
+        "accuracy": 0.623,
+        "macro_f1": 0.6087,
+        "mae_steps": 0.691,
+        "acc_within_1": 0.788,
+        "qwk": 0.6194,
+        "confusion_matrix": [
+          [
+            116,
+            21,
+            52,
+            6,
+            5
+          ],
+          [
+            60,
+            55,
+            44,
+            4,
+            37
+          ],
+          [
+            43,
+            8,
+            111,
+            23,
+            15
+          ],
+          [
+            1,
+            0,
+            4,
+            195,
+            0
+          ],
+          [
+            9,
+            30,
+            10,
+            5,
+            146
+          ]
+        ],
+        "per_class": {
+          "A": {
+            "precision": 0.5066,
+            "recall": 0.58,
+            "f1": 0.5408,
+            "support": 200
+          },
+          "B+": {
+            "precision": 0.4825,
+            "recall": 0.275,
+            "f1": 0.3503,
+            "support": 200
+          },
+          "B": {
+            "precision": 0.5023,
+            "recall": 0.555,
+            "f1": 0.5273,
+            "support": 200
+          },
+          "B-": {
+            "precision": 0.8369,
+            "recall": 0.975,
+            "f1": 0.9007,
+            "support": 200
+          },
+          "C": {
+            "precision": 0.7192,
+            "recall": 0.73,
+            "f1": 0.7246,
+            "support": 200
+          }
+        }
+      }
+    },
+    {
+      "name": "Mini-Transformer 1D",
+      "family": "Atencion",
+      "fpga_note": "Softmax QK^T costosa en Zynq-7020",
+      "n_params": 11141,
+      "epochs_run": 90,
+      "train_time_s": 25.7,
+      "inf_ms_per_sample_cpu": 0.0052,
+      "val_acc_pct": 62.9,
+      "severe_extreme_errors": 15,
+      "collapsed_2class_acc_pct": 73.1,
+      "delta_acc_rsp_pct": -2.4,
+      "test_metrics": {
+        "accuracy": 0.617,
+        "macro_f1": 0.6155,
+        "mae_steps": 0.702,
+        "acc_within_1": 0.781,
+        "qwk": 0.6013,
+        "confusion_matrix": [
+          [
+            112,
+            22,
+            59,
+            0,
+            7
+          ],
+          [
+            58,
+            63,
+            55,
+            0,
+            24
+          ],
+          [
+            49,
+            21,
+            116,
+            5,
+            9
+          ],
+          [
+            0,
+            0,
+            3,
+            197,
+            0
+          ],
+          [
+            8,
+            46,
+            17,
+            0,
+            129
+          ]
+        ],
+        "per_class": {
+          "A": {
+            "precision": 0.4934,
+            "recall": 0.56,
+            "f1": 0.5246,
+            "support": 200
+          },
+          "B+": {
+            "precision": 0.4145,
+            "recall": 0.315,
+            "f1": 0.358,
+            "support": 200
+          },
+          "B": {
+            "precision": 0.464,
+            "recall": 0.58,
+            "f1": 0.5156,
+            "support": 200
+          },
+          "B-": {
+            "precision": 0.9752,
+            "recall": 0.985,
+            "f1": 0.9801,
+            "support": 200
+          },
+          "C": {
+            "precision": 0.7633,
+            "recall": 0.645,
+            "f1": 0.6992,
+            "support": 200
+          }
+        }
+      }
+    },
+    {
+      "name": "RBF-Kernel LS-SVM",
+      "family": "Kernel clasico (ARM)",
+      "n_params": 15000,
+      "train_time_s": 5.31,
+      "val_acc_pct": 68.8,
+      "test_metrics": {
+        "accuracy": 0.657,
+        "macro_f1": 0.6443,
+        "mae_steps": 0.575,
+        "acc_within_1": 0.849,
+        "qwk": 0.6934,
+        "confusion_matrix": [
+          [
+            123,
+            32,
+            26,
+            9,
+            10
+          ],
+          [
+            50,
+            76,
+            42,
+            8,
+            24
+          ],
+          [
+            27,
+            19,
+            106,
+            39,
+            9
+          ],
+          [
+            0,
+            0,
+            0,
+            200,
+            0
+          ],
+          [
+            4,
+            20,
+            14,
+            10,
+            152
+          ]
+        ],
+        "per_class": {
+          "A": {
+            "precision": 0.6029,
+            "recall": 0.615,
+            "f1": 0.6089,
+            "support": 200
+          },
+          "B+": {
+            "precision": 0.517,
+            "recall": 0.38,
+            "f1": 0.438,
+            "support": 200
+          },
+          "B": {
+            "precision": 0.5638,
+            "recall": 0.53,
+            "f1": 0.5464,
+            "support": 200
+          },
+          "B-": {
+            "precision": 0.7519,
+            "recall": 1.0,
+            "f1": 0.8584,
+            "support": 200
+          },
+          "C": {
+            "precision": 0.7795,
+            "recall": 0.76,
+            "f1": 0.7696,
+            "support": 200
+          }
+        }
+      },
+      "fpga_note": "No FPGA (O(N_sv) en ARM Cortex-A9)",
+      "severe_extreme_errors": 14,
+      "collapsed_2class_acc_pct": 81.1
+    }
+  ],
+  "figure": "C:\\Users\\rgadea\\Documents\\Proyecto_CIAICO\\hil_afe_rp2\\drt_sintetico\\results\\benchmark_arquitecturas\\fig_benchmark_arquitecturas_yake_lomos2024_5cl.png"
+}

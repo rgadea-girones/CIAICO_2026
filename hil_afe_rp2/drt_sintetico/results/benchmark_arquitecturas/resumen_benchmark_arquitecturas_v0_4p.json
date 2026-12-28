@@ -1,0 +1,514 @@
+{
+  "tag": "v0_4p",
+  "dataset": "C:\\Users\\rgadea\\Documents\\Proyecto_CIAICO\\hil_afe_rp2\\drt_sintetico\\results\\v0_4p\\dataset_drt_c0_c1_c2_3000m_100f.npz",
+  "class_names": [
+    "C0",
+    "C1",
+    "C2"
+  ],
+  "bayes_oracle_true_drt": null,
+  "models": [
+    {
+      "name": "BiSweep-GRU (8+8) [Ref]",
+      "family": "Recurrente",
+      "fpga_note": "Ya sintetizada Q8.8 (30 ciclos/frec)",
+      "n_params": 995,
+      "epochs_run": 77,
+      "train_time_s": 57.11,
+      "inf_ms_per_sample_cpu": 0.0219,
+      "val_acc_pct": 99.5,
+      "severe_extreme_errors": 0,
+      "delta_acc_rsp_pct": 0.67,
+      "test_metrics": {
+        "accuracy": 0.9967,
+        "macro_f1": 0.9967,
+        "mae_steps": 0.0033,
+        "acc_within_1": 1.0,
+        "qwk": 0.9975,
+        "confusion_matrix": [
+          [
+            200,
+            0,
+            0
+          ],
+          [
+            0,
+            200,
+            0
+          ],
+          [
+            0,
+            2,
+            198
+          ]
+        ],
+        "per_class": {
+          "C0": {
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0,
+            "support": 200
+          },
+          "C1": {
+            "precision": 0.9901,
+            "recall": 1.0,
+            "f1": 0.995,
+            "support": 200
+          },
+          "C2": {
+            "precision": 1.0,
+            "recall": 0.99,
+            "f1": 0.995,
+            "support": 200
+          }
+        }
+      }
+    },
+    {
+      "name": "BiSweep-GRU (16+16)",
+      "family": "Recurrente",
+      "fpga_note": "4x MACs respecto a 8+8 (facil Q8.8)",
+      "n_params": 2691,
+      "epochs_run": 98,
+      "train_time_s": 87.46,
+      "inf_ms_per_sample_cpu": 0.0415,
+      "val_acc_pct": 99.83,
+      "severe_extreme_errors": 0,
+      "delta_acc_rsp_pct": 0.67,
+      "test_metrics": {
+        "accuracy": 0.995,
+        "macro_f1": 0.995,
+        "mae_steps": 0.005,
+        "acc_within_1": 1.0,
+        "qwk": 0.9962,
+        "confusion_matrix": [
+          [
+            200,
+            0,
+            0
+          ],
+          [
+            0,
+            199,
+            1
+          ],
+          [
+            0,
+            2,
+            198
+          ]
+        ],
+        "per_class": {
+          "C0": {
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0,
+            "support": 200
+          },
+          "C1": {
+            "precision": 0.99,
+            "recall": 0.995,
+            "f1": 0.9925,
+            "support": 200
+          },
+          "C2": {
+            "precision": 0.995,
+            "recall": 0.99,
+            "f1": 0.9925,
+            "support": 200
+          }
+        }
+      }
+    },
+    {
+      "name": "BiSweep-LSTM (8+8)",
+      "family": "Recurrente",
+      "fpga_note": "+33% pesos y estado c_t extra vs GRU",
+      "n_params": 1219,
+      "epochs_run": 100,
+      "train_time_s": 23.24,
+      "inf_ms_per_sample_cpu": 0.0066,
+      "val_acc_pct": 100.0,
+      "severe_extreme_errors": 0,
+      "delta_acc_rsp_pct": 0.67,
+      "test_metrics": {
+        "accuracy": 0.9983,
+        "macro_f1": 0.9983,
+        "mae_steps": 0.0017,
+        "acc_within_1": 1.0,
+        "qwk": 0.9987,
+        "confusion_matrix": [
+          [
+            200,
+            0,
+            0
+          ],
+          [
+            0,
+            200,
+            0
+          ],
+          [
+            0,
+            1,
+            199
+          ]
+        ],
+        "per_class": {
+          "C0": {
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0,
+            "support": 200
+          },
+          "C1": {
+            "precision": 0.995,
+            "recall": 1.0,
+            "f1": 0.9975,
+            "support": 200
+          },
+          "C2": {
+            "precision": 1.0,
+            "recall": 0.995,
+            "f1": 0.9975,
+            "support": 200
+          }
+        }
+      }
+    },
+    {
+      "name": "TCN-1D Ligera (iso-p)",
+      "family": "Convolucional 1D",
+      "fpga_note": "FIR dilatado puro, SIN lazo h_{t-1}",
+      "n_params": 1607,
+      "epochs_run": 50,
+      "train_time_s": 8.73,
+      "inf_ms_per_sample_cpu": 0.0079,
+      "val_acc_pct": 99.5,
+      "severe_extreme_errors": 0,
+      "delta_acc_rsp_pct": 0.67,
+      "test_metrics": {
+        "accuracy": 0.9967,
+        "macro_f1": 0.9967,
+        "mae_steps": 0.0033,
+        "acc_within_1": 1.0,
+        "qwk": 0.9975,
+        "confusion_matrix": [
+          [
+            200,
+            0,
+            0
+          ],
+          [
+            0,
+            200,
+            0
+          ],
+          [
+            0,
+            2,
+            198
+          ]
+        ],
+        "per_class": {
+          "C0": {
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0,
+            "support": 200
+          },
+          "C1": {
+            "precision": 0.9901,
+            "recall": 1.0,
+            "f1": 0.995,
+            "support": 200
+          },
+          "C2": {
+            "precision": 1.0,
+            "recall": 0.99,
+            "f1": 0.995,
+            "support": 200
+          }
+        }
+      }
+    },
+    {
+      "name": "ResConv1D Multi-Escala",
+      "family": "Convolucional 1D",
+      "fpga_note": "Conv1D residual HLS (mas BRAM/DSP)",
+      "n_params": 7475,
+      "epochs_run": 100,
+      "train_time_s": 36.79,
+      "inf_ms_per_sample_cpu": 0.0236,
+      "val_acc_pct": 100.0,
+      "severe_extreme_errors": 0,
+      "delta_acc_rsp_pct": 0.0,
+      "test_metrics": {
+        "accuracy": 1.0,
+        "macro_f1": 1.0,
+        "mae_steps": 0.0,
+        "acc_within_1": 1.0,
+        "qwk": 1.0,
+        "confusion_matrix": [
+          [
+            200,
+            0,
+            0
+          ],
+          [
+            0,
+            200,
+            0
+          ],
+          [
+            0,
+            0,
+            200
+          ]
+        ],
+        "per_class": {
+          "C0": {
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0,
+            "support": 200
+          },
+          "C1": {
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0,
+            "support": 200
+          },
+          "C2": {
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0,
+            "support": 200
+          }
+        }
+      }
+    },
+    {
+      "name": "Hibrida CNN+BiGRU",
+      "family": "Hibrida CNN+RNN",
+      "fpga_note": "Conv1D stride-2 (50 pasos) + GRU 8+8",
+      "n_params": 1655,
+      "epochs_run": 99,
+      "train_time_s": 42.43,
+      "inf_ms_per_sample_cpu": 0.0116,
+      "val_acc_pct": 100.0,
+      "severe_extreme_errors": 0,
+      "delta_acc_rsp_pct": 0.67,
+      "test_metrics": {
+        "accuracy": 0.9967,
+        "macro_f1": 0.9967,
+        "mae_steps": 0.0033,
+        "acc_within_1": 1.0,
+        "qwk": 0.9975,
+        "confusion_matrix": [
+          [
+            200,
+            0,
+            0
+          ],
+          [
+            0,
+            200,
+            0
+          ],
+          [
+            0,
+            2,
+            198
+          ]
+        ],
+        "per_class": {
+          "C0": {
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0,
+            "support": 200
+          },
+          "C1": {
+            "precision": 0.9901,
+            "recall": 1.0,
+            "f1": 0.995,
+            "support": 200
+          },
+          "C2": {
+            "precision": 1.0,
+            "recall": 0.99,
+            "f1": 0.995,
+            "support": 200
+          }
+        }
+      }
+    },
+    {
+      "name": "ResMLP Espectral",
+      "family": "MLP Global",
+      "fpga_note": "100% compatible ANN-PE (sin recurrencia)",
+      "n_params": 5635,
+      "epochs_run": 100,
+      "train_time_s": 5.9,
+      "inf_ms_per_sample_cpu": 0.0007,
+      "val_acc_pct": 100.0,
+      "severe_extreme_errors": 0,
+      "delta_acc_rsp_pct": 0.67,
+      "test_metrics": {
+        "accuracy": 0.9983,
+        "macro_f1": 0.9983,
+        "mae_steps": 0.0017,
+        "acc_within_1": 1.0,
+        "qwk": 0.9987,
+        "confusion_matrix": [
+          [
+            200,
+            0,
+            0
+          ],
+          [
+            0,
+            200,
+            0
+          ],
+          [
+            0,
+            1,
+            199
+          ]
+        ],
+        "per_class": {
+          "C0": {
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0,
+            "support": 200
+          },
+          "C1": {
+            "precision": 0.995,
+            "recall": 1.0,
+            "f1": 0.9975,
+            "support": 200
+          },
+          "C2": {
+            "precision": 1.0,
+            "recall": 0.995,
+            "f1": 0.9975,
+            "support": 200
+          }
+        }
+      }
+    },
+    {
+      "name": "Mini-Transformer 1D",
+      "family": "Atencion",
+      "fpga_note": "Softmax QK^T costosa en Zynq-7020",
+      "n_params": 11091,
+      "epochs_run": 55,
+      "train_time_s": 13.15,
+      "inf_ms_per_sample_cpu": 0.0047,
+      "val_acc_pct": 100.0,
+      "severe_extreme_errors": 0,
+      "delta_acc_rsp_pct": 1.33,
+      "test_metrics": {
+        "accuracy": 0.9967,
+        "macro_f1": 0.9967,
+        "mae_steps": 0.0033,
+        "acc_within_1": 1.0,
+        "qwk": 0.9975,
+        "confusion_matrix": [
+          [
+            200,
+            0,
+            0
+          ],
+          [
+            0,
+            199,
+            1
+          ],
+          [
+            0,
+            1,
+            199
+          ]
+        ],
+        "per_class": {
+          "C0": {
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0,
+            "support": 200
+          },
+          "C1": {
+            "precision": 0.995,
+            "recall": 0.995,
+            "f1": 0.995,
+            "support": 200
+          },
+          "C2": {
+            "precision": 0.995,
+            "recall": 0.995,
+            "f1": 0.995,
+            "support": 200
+          }
+        }
+      }
+    },
+    {
+      "name": "RBF-Kernel LS-SVM",
+      "family": "Kernel clasico (ARM)",
+      "n_params": 5400,
+      "train_time_s": 2.4,
+      "val_acc_pct": 100.0,
+      "test_metrics": {
+        "accuracy": 1.0,
+        "macro_f1": 1.0,
+        "mae_steps": 0.0,
+        "acc_within_1": 1.0,
+        "qwk": 1.0,
+        "confusion_matrix": [
+          [
+            200,
+            0,
+            0
+          ],
+          [
+            0,
+            200,
+            0
+          ],
+          [
+            0,
+            0,
+            200
+          ]
+        ],
+        "per_class": {
+          "C0": {
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0,
+            "support": 200
+          },
+          "C1": {
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0,
+            "support": 200
+          },
+          "C2": {
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0,
+            "support": 200
+          }
+        }
+      },
+      "fpga_note": "No FPGA (O(N_sv) en ARM Cortex-A9)",
+      "severe_extreme_errors": 0
+    }
+  ],
+  "figure": "C:\\Users\\rgadea\\Documents\\Proyecto_CIAICO\\hil_afe_rp2\\drt_sintetico\\results\\benchmark_arquitecturas\\fig_benchmark_arquitecturas_v0_4p.png"
+}

@@ -1,0 +1,168 @@
+{
+  "tag": "yake_lomos2024_coral",
+  "dataset": "c:\\Users\\rgadea\\Documents\\Proyecto_CIAICO\\hil_afe_rp2\\drt_sintetico\\results\\yake_calibrado_lomos2024\\dataset_drt_yake_5niveles_5000m_100f.npz",
+  "loss_mode": "coral",
+  "coral_thresholds": [
+    -1.6154311895370483,
+    -0.4691200256347656,
+    0.8705011606216431,
+    2.4215259552001953
+  ],
+  "ch": 16,
+  "n_params": 7444,
+  "weights_fp32_kb": 29.08,
+  "cal_mode": "none",
+  "fmax_khz": null,
+  "noise_aug_pct": 0.0,
+  "epochs_run": 95,
+  "train_time_s": 57.75,
+  "bn_fusion_max_abs_err": 2.7418136596679688e-05,
+  "bn_fusion_agreement_pct": 100.0,
+  "severe_extreme_errors": 6,
+  "collapsed_2class": {
+    "acc_pct": 77.9,
+    "sens_con_yake_pct": 87.83,
+    "esp_sin_yake_pct": 63.0
+  },
+  "test_metrics": {
+    "accuracy": 0.536,
+    "macro_f1": 0.5293,
+    "mae_steps": 0.656,
+    "acc_within_1": 0.852,
+    "qwk": 0.6781,
+    "confusion_matrix": [
+      [
+        77,
+        75,
+        39,
+        6,
+        3
+      ],
+      [
+        35,
+        65,
+        63,
+        22,
+        15
+      ],
+      [
+        14,
+        42,
+        98,
+        43,
+        3
+      ],
+      [
+        0,
+        3,
+        12,
+        185,
+        0
+      ],
+      [
+        3,
+        11,
+        29,
+        46,
+        111
+      ]
+    ],
+    "per_class": {
+      "A": {
+        "precision": 0.5969,
+        "recall": 0.385,
+        "f1": 0.4681,
+        "support": 200
+      },
+      "B+": {
+        "precision": 0.3316,
+        "recall": 0.325,
+        "f1": 0.3283,
+        "support": 200
+      },
+      "B": {
+        "precision": 0.4066,
+        "recall": 0.49,
+        "f1": 0.4444,
+        "support": 200
+      },
+      "B-": {
+        "precision": 0.6126,
+        "recall": 0.925,
+        "f1": 0.7371,
+        "support": 200
+      },
+      "C": {
+        "precision": 0.8409,
+        "recall": 0.555,
+        "f1": 0.6687,
+        "support": 200
+      }
+    }
+  },
+  "stress_test": {
+    "R_sp_q25_ohm": 2581.0,
+    "R_sp_q75_ohm": 17735.0,
+    "noise_stress_curve": [
+      {
+        "extra_noise_pct": 0.0,
+        "acc_pct": 53.6,
+        "macro_f1_pct": 52.93,
+        "qwk": 0.6781,
+        "acc_q1_low_rsp_pct": 56.4,
+        "acc_q4_high_rsp_pct": 46.4,
+        "delta_rsp_pct": -10.0
+      },
+      {
+        "extra_noise_pct": 0.5,
+        "acc_pct": 52.4,
+        "macro_f1_pct": 51.65,
+        "qwk": 0.662,
+        "acc_q1_low_rsp_pct": 54.4,
+        "acc_q4_high_rsp_pct": 47.6,
+        "delta_rsp_pct": -6.8
+      },
+      {
+        "extra_noise_pct": 1.0,
+        "acc_pct": 52.5,
+        "macro_f1_pct": 51.81,
+        "qwk": 0.6669,
+        "acc_q1_low_rsp_pct": 52.0,
+        "acc_q4_high_rsp_pct": 48.4,
+        "delta_rsp_pct": -3.6
+      },
+      {
+        "extra_noise_pct": 2.0,
+        "acc_pct": 50.1,
+        "macro_f1_pct": 50.01,
+        "qwk": 0.6332,
+        "acc_q1_low_rsp_pct": 47.2,
+        "acc_q4_high_rsp_pct": 49.2,
+        "delta_rsp_pct": 2.0
+      },
+      {
+        "extra_noise_pct": 3.0,
+        "acc_pct": 44.9,
+        "macro_f1_pct": 45.56,
+        "qwk": 0.6036,
+        "acc_q1_low_rsp_pct": 43.6,
+        "acc_q4_high_rsp_pct": 44.4,
+        "delta_rsp_pct": 0.8
+      },
+      {
+        "extra_noise_pct": 5.0,
+        "acc_pct": 37.2,
+        "macro_f1_pct": 38.95,
+        "qwk": 0.5382,
+        "acc_q1_low_rsp_pct": 38.0,
+        "acc_q4_high_rsp_pct": 36.0,
+        "delta_rsp_pct": -2.0
+      }
+    ]
+  },
+  "exports": {
+    "fused_npz": "c:\\Users\\rgadea\\Documents\\Proyecto_CIAICO\\hil_afe_rp2\\drt_sintetico\\results\\resconv1d_litert\\yake_lomos2024_coral\\resconv1d_fused_weights_yake_lomos2024_coral.npz",
+    "arm_c_header": "c:\\Users\\rgadea\\Documents\\Proyecto_CIAICO\\hil_afe_rp2\\drt_sintetico\\results\\resconv1d_litert\\yake_lomos2024_coral\\resconv1d_arm_fp32_yake_lomos2024_coral.h",
+    "figure": "c:\\Users\\rgadea\\Documents\\Proyecto_CIAICO\\hil_afe_rp2\\drt_sintetico\\results\\resconv1d_litert\\yake_lomos2024_coral\\fig_resconv1d_litert_yake_lomos2024_coral.png"
+  }
+}

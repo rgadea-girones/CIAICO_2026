@@ -1,0 +1,242 @@
+{
+  "BiSweep_GRU_8x8": {
+    "R_sp_q25_ohm": 2408.7,
+    "R_sp_q75_ohm": 17379.5,
+    "noise_stress_curve": [
+      {
+        "extra_noise_pct": 0.0,
+        "acc_pct": 86.67,
+        "macro_f1_pct": 86.8,
+        "qwk": 0.8475,
+        "acc_q1_low_rsp_pct": 88.67,
+        "acc_q4_high_rsp_pct": 84.0,
+        "delta_rsp_pct": -4.67
+      },
+      {
+        "extra_noise_pct": 0.5,
+        "acc_pct": 86.83,
+        "macro_f1_pct": 86.98,
+        "qwk": 0.8529,
+        "acc_q1_low_rsp_pct": 89.33,
+        "acc_q4_high_rsp_pct": 84.0,
+        "delta_rsp_pct": -5.33
+      },
+      {
+        "extra_noise_pct": 1.0,
+        "acc_pct": 87.0,
+        "macro_f1_pct": 87.15,
+        "qwk": 0.8544,
+        "acc_q1_low_rsp_pct": 89.33,
+        "acc_q4_high_rsp_pct": 85.33,
+        "delta_rsp_pct": -4.0
+      },
+      {
+        "extra_noise_pct": 2.0,
+        "acc_pct": 86.33,
+        "macro_f1_pct": 86.46,
+        "qwk": 0.8405,
+        "acc_q1_low_rsp_pct": 88.67,
+        "acc_q4_high_rsp_pct": 84.0,
+        "delta_rsp_pct": -4.67
+      },
+      {
+        "extra_noise_pct": 3.0,
+        "acc_pct": 86.33,
+        "macro_f1_pct": 86.44,
+        "qwk": 0.8371,
+        "acc_q1_low_rsp_pct": 88.67,
+        "acc_q4_high_rsp_pct": 84.0,
+        "delta_rsp_pct": -4.67
+      },
+      {
+        "extra_noise_pct": 5.0,
+        "acc_pct": 86.67,
+        "macro_f1_pct": 86.8,
+        "qwk": 0.8479,
+        "acc_q1_low_rsp_pct": 89.33,
+        "acc_q4_high_rsp_pct": 84.67,
+        "delta_rsp_pct": -4.67
+      }
+    ]
+  },
+  "ResConv1D_ReLU_CE": {
+    "R_sp_q25_ohm": 2408.7,
+    "R_sp_q75_ohm": 17379.5,
+    "noise_stress_curve": [
+      {
+        "extra_noise_pct": 0.0,
+        "acc_pct": 89.5,
+        "macro_f1_pct": 89.55,
+        "qwk": 0.8806,
+        "acc_q1_low_rsp_pct": 92.0,
+        "acc_q4_high_rsp_pct": 85.33,
+        "delta_rsp_pct": -6.67
+      },
+      {
+        "extra_noise_pct": 0.5,
+        "acc_pct": 89.33,
+        "macro_f1_pct": 89.36,
+        "qwk": 0.8648,
+        "acc_q1_low_rsp_pct": 92.0,
+        "acc_q4_high_rsp_pct": 86.0,
+        "delta_rsp_pct": -6.0
+      },
+      {
+        "extra_noise_pct": 1.0,
+        "acc_pct": 88.83,
+        "macro_f1_pct": 88.88,
+        "qwk": 0.8645,
+        "acc_q1_low_rsp_pct": 91.33,
+        "acc_q4_high_rsp_pct": 86.67,
+        "delta_rsp_pct": -4.67
+      },
+      {
+        "extra_noise_pct": 2.0,
+        "acc_pct": 85.83,
+        "macro_f1_pct": 85.88,
+        "qwk": 0.8115,
+        "acc_q1_low_rsp_pct": 88.0,
+        "acc_q4_high_rsp_pct": 86.67,
+        "delta_rsp_pct": -1.33
+      },
+      {
+        "extra_noise_pct": 3.0,
+        "acc_pct": 81.67,
+        "macro_f1_pct": 81.7,
+        "qwk": 0.7515,
+        "acc_q1_low_rsp_pct": 79.33,
+        "acc_q4_high_rsp_pct": 81.33,
+        "delta_rsp_pct": 2.0
+      },
+      {
+        "extra_noise_pct": 5.0,
+        "acc_pct": 72.0,
+        "macro_f1_pct": 71.96,
+        "qwk": 0.6263,
+        "acc_q1_low_rsp_pct": 66.67,
+        "acc_q4_high_rsp_pct": 71.33,
+        "delta_rsp_pct": 4.67
+      }
+    ]
+  },
+  "ResConv1D_ReLU_CORAL": {
+    "R_sp_q25_ohm": 2408.7,
+    "R_sp_q75_ohm": 17379.5,
+    "noise_stress_curve": [
+      {
+        "extra_noise_pct": 0.0,
+        "acc_pct": 85.33,
+        "macro_f1_pct": 85.57,
+        "qwk": 0.877,
+        "acc_q1_low_rsp_pct": 87.33,
+        "acc_q4_high_rsp_pct": 81.33,
+        "delta_rsp_pct": -6.0
+      },
+      {
+        "extra_noise_pct": 0.5,
+        "acc_pct": 84.83,
+        "macro_f1_pct": 85.1,
+        "qwk": 0.8725,
+        "acc_q1_low_rsp_pct": 85.33,
+        "acc_q4_high_rsp_pct": 81.33,
+        "delta_rsp_pct": -4.0
+      },
+      {
+        "extra_noise_pct": 1.0,
+        "acc_pct": 82.83,
+        "macro_f1_pct": 83.18,
+        "qwk": 0.8515,
+        "acc_q1_low_rsp_pct": 83.33,
+        "acc_q4_high_rsp_pct": 80.0,
+        "delta_rsp_pct": -3.33
+      },
+      {
+        "extra_noise_pct": 2.0,
+        "acc_pct": 83.0,
+        "macro_f1_pct": 83.25,
+        "qwk": 0.8296,
+        "acc_q1_low_rsp_pct": 83.33,
+        "acc_q4_high_rsp_pct": 80.0,
+        "delta_rsp_pct": -3.33
+      },
+      {
+        "extra_noise_pct": 3.0,
+        "acc_pct": 80.67,
+        "macro_f1_pct": 80.87,
+        "qwk": 0.8016,
+        "acc_q1_low_rsp_pct": 82.0,
+        "acc_q4_high_rsp_pct": 76.0,
+        "delta_rsp_pct": -6.0
+      },
+      {
+        "extra_noise_pct": 5.0,
+        "acc_pct": 77.5,
+        "macro_f1_pct": 77.46,
+        "qwk": 0.6737,
+        "acc_q1_low_rsp_pct": 79.33,
+        "acc_q4_high_rsp_pct": 73.33,
+        "delta_rsp_pct": -6.0
+      }
+    ]
+  },
+  "ResConv1D_ReLU_Robusta": {
+    "R_sp_q25_ohm": 2408.7,
+    "R_sp_q75_ohm": 17379.5,
+    "noise_stress_curve": [
+      {
+        "extra_noise_pct": 0.0,
+        "acc_pct": 89.17,
+        "macro_f1_pct": 89.2,
+        "qwk": 0.8717,
+        "acc_q1_low_rsp_pct": 91.33,
+        "acc_q4_high_rsp_pct": 86.0,
+        "delta_rsp_pct": -5.33
+      },
+      {
+        "extra_noise_pct": 0.5,
+        "acc_pct": 89.33,
+        "macro_f1_pct": 89.35,
+        "qwk": 0.8648,
+        "acc_q1_low_rsp_pct": 92.0,
+        "acc_q4_high_rsp_pct": 86.0,
+        "delta_rsp_pct": -6.0
+      },
+      {
+        "extra_noise_pct": 1.0,
+        "acc_pct": 87.83,
+        "macro_f1_pct": 87.85,
+        "qwk": 0.8546,
+        "acc_q1_low_rsp_pct": 89.33,
+        "acc_q4_high_rsp_pct": 86.0,
+        "delta_rsp_pct": -3.33
+      },
+      {
+        "extra_noise_pct": 2.0,
+        "acc_pct": 88.5,
+        "macro_f1_pct": 88.5,
+        "qwk": 0.8464,
+        "acc_q1_low_rsp_pct": 92.67,
+        "acc_q4_high_rsp_pct": 85.33,
+        "delta_rsp_pct": -7.33
+      },
+      {
+        "extra_noise_pct": 3.0,
+        "acc_pct": 87.33,
+        "macro_f1_pct": 87.32,
+        "qwk": 0.8278,
+        "acc_q1_low_rsp_pct": 86.67,
+        "acc_q4_high_rsp_pct": 84.67,
+        "delta_rsp_pct": -2.0
+      },
+      {
+        "extra_noise_pct": 5.0,
+        "acc_pct": 83.83,
+        "macro_f1_pct": 83.82,
+        "qwk": 0.784,
+        "acc_q1_low_rsp_pct": 85.33,
+        "acc_q4_high_rsp_pct": 81.33,
+        "delta_rsp_pct": -4.0
+      }
+    ]
+  }
+}
